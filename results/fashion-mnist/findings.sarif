@@ -1,0 +1,272 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "research-integrity-lab",
+     "rules": [
+      {
+       "id": "leaderboard_resolution"
+      },
+      {
+       "id": "missing_uncertainty"
+      },
+      {
+       "id": "priority_claim"
+      },
+      {
+       "id": "removed_api"
+      },
+      {
+       "id": "run_missing_dependency"
+      },
+      {
+       "id": "swallowed_exception"
+      },
+      {
+       "id": "test_set_reuse"
+      },
+      {
+       "id": "unpinned_dependencies"
+      },
+      {
+       "id": "untested_submissions"
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "removed_api",
+     "level": "error",
+     "message": {
+      "text": "[confirmed] time.clock() was removed in Python 3.8. Use time.perf_counter() or pin Python below 3.8."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "benchmark/runner.py"
+        },
+        "region": {
+         "startLine": 93
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "removed_api",
+     "level": "error",
+     "message": {
+      "text": "[confirmed] time.clock() was removed in Python 3.8. Use time.perf_counter() or pin Python below 3.8."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "benchmark/runner.py"
+        },
+        "region": {
+         "startLine": 97
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "untested_submissions",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] The authors say these 50 table values were not checked by them. Treat each row as a claim by its submitter."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 158
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "missing_uncertainty",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] 52 of 52 metric claims in this document carry no interval, standard deviation or run count. Report the spread over repeated runs, or an interval from the test-set size."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 158
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "leaderboard_resolution",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] 186 of 666 pairs in 'Fashion test accuracy' cannot be told apart on 10000 test cases (two-proportion test, Holm-adjusted). 2 entries are statistically tied with the top one, WRN40-4 8.9M params. Do not rank tied entries. Publish per-example predictions so a paired test is possible."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 158
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "leaderboard_resolution",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] 19 of 66 pairs in 'MNIST test accuracy' cannot be told apart on 10000 test cases (two-proportion test, Holm-adjusted). 0 entries are statistically tied with the top one, DENSER. Do not rank tied entries. Publish per-example predictions so a paired test is possible."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 161
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "unpinned_dependencies",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] requirements.txt gives lower bounds only, so a fresh install gets versions the authors never ran. Pin exact versions."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "requirements.txt"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "swallowed_exception",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A broad except hides why a run produced nothing. Re-raise, or exit non-zero when jobs fail."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "benchmark/runner.py"
+        },
+        "region": {
+         "startLine": 87
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "swallowed_exception",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A broad except hides why a run produced nothing. Re-raise, or exit non-zero when jobs fail."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "benchmark/runner.py"
+        },
+        "region": {
+         "startLine": 180
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "test_set_reuse",
+     "level": "note",
+     "message": {
+      "text": "[suspected] 37 submissions were scored on the same 10000 test cases. If they were equally good, the best would still land up to 0.38 points above its true accuracy. Confirm the leading entries on a fresh test set."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 158
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "test_set_reuse",
+     "level": "note",
+     "message": {
+      "text": "[suspected] 12 submissions were scored on the same 10000 test cases. If they were equally good, the best would still land up to 0.09 points above its true accuracy. Confirm the leading entries on a fresh test set."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 161
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "priority_claim",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A priority claim. No comparison with earlier work was found beside it. No literature search was run. Cite the closest earlier work."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 258
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "label": "prepro_as_documented",
+ "command": "python prepro.py",
+ "python": "3.13.18",
+ "exit_code": 1,
+ "timed_out": false,
+ "timeout_s": 120,
+ "seconds": 3.23,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {},
+ "lab_files": [],
+ "new_files": {},
+ "stdout": "",
+ "stderr": "Traceback (most recent call last):\n  File \"/tmp/ril-tm0c4_dt/work/prepro.py\", line 25, in <module>\n    data = datasets.MNIST('./data', train=split=='train', download=True)\n  File \"/home/claude/rilhome/envs/torch-1799b6b7ad/lib/python3.13/site-packages/torchvision/datasets/mnist.py\", line 100, in __init__\n    self.download()\n    ~~~~~~~~~~~~~^^\n  File \"/home/claude/rilhome/envs/torch-1799b6b7ad/lib/python3.13/site-packages/torchvision/datasets/mnist.py\", line 197, in download\n    raise RuntimeError(s)\nRuntimeError: Error downloading train-images-idx3-ubyte.gz:\nTried https://ossci-datasets.s3.amazonaws.com/mnist/, got:\n<urlopen error [Errno -3] Temporary failure in name resolution>\nTried http://yann.lecun.com/exdb/mnist/, got:\n<urlopen error [Errno -3] Temporary failure in name resolution>\n\n",
+ "stdout_sha256": "e3b0c44298fc1c14",
+ "run_id": "run-8635fcbc4a",
+ "diagnosis": "missing_dataset",
+ "diagnosis_reason": "needs a download, and the sandbox has no network: RuntimeError: Error downloading train-images-idx3-ubyte.gz:",
+ "lab_file_hashes": {}
+}

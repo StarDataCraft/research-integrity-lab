@@ -1,0 +1,17 @@
+name: Research Integrity Lab check
+description: Annotates unsupported claims, leakage and statistical problems on the lines of a pull request. Executes none of your code.
+inputs:
+  path: { description: Project folder, default: "." }
+  sizes: { description: "Test cases behind reported numbers, e.g. '--size *=10000'", default: "" }
+  fail-on: { description: "never, confirmed or any", default: never }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        pip install -q "${{ github.action_path }}"
+        python -m ril.cli check "$RIL_PATH" $RIL_SIZES --format github --fail-on "$RIL_FAIL"
+      env:
+        RIL_PATH: ${{ inputs.path }}
+        RIL_SIZES: ${{ inputs.sizes }}
+        RIL_FAIL: ${{ inputs.fail-on }}

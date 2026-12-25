@@ -1,0 +1,234 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "research-integrity-lab",
+     "rules": [
+      {
+       "id": "executed_threatens"
+      },
+      {
+       "id": "float_truncation"
+      },
+      {
+       "id": "missing_uncertainty"
+      },
+      {
+       "id": "no_dependency_file"
+      },
+      {
+       "id": "no_validation_split"
+      },
+      {
+       "id": "percent_count_mismatch"
+      },
+      {
+       "id": "priority_claim"
+      },
+      {
+       "id": "run_missing_dataset"
+      },
+      {
+       "id": "set_iteration_order"
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "executed_threatens",
+     "level": "error",
+     "message": {
+      "text": "[confirmed] The author's seed gives two different test errors, depending on the order in which Python happens to visit the set {'train', 'test'} in prepro.py. Restate the claim with this result beside it."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 26
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "missing_uncertainty",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] 11 of 11 metric claims in this document carry no interval, standard deviation or run count. Report the spread over repeated runs, or an interval from the test-set size."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 16
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "no_dependency_file",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] No file records dependency versions (the code imports numpy, torch). Commit pinned versions."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "percent_count_mismatch",
+     "level": "note",
+     "message": {
+      "text": "[confirmed] 102 of 2007 is 5.08%, not the printed 5.00%. State which of the two numbers is authoritative."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 33
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "set_iteration_order",
+     "level": "error",
+     "message": {
+      "text": "[suspected] A loop runs over a set of strings after the random seed is fixed. Python randomises that order per process, so the seed does not fix the result. Iterate over a list."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "prepro.py"
+        },
+        "region": {
+         "startLine": 23
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "no_validation_split",
+     "level": "note",
+     "message": {
+      "text": "[suspected] The script reports test performance and defines no validation split, so any tuning had only test data to look at. Say how settings were chosen; hold out a validation split."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "modern.py"
+        },
+        "region": {
+         "startLine": 207
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "no_validation_split",
+     "level": "note",
+     "message": {
+      "text": "[suspected] The script reports test performance and defines no validation split, so any tuning had only test data to look at. Say how settings were chosen; hold out a validation split."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "repro.py"
+        },
+        "region": {
+         "startLine": 164
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "float_truncation",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A count is rebuilt with int(rate * n). int() truncates, so rounding error can lose one. Count directly, or use round()."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "modern.py"
+        },
+        "region": {
+         "startLine": 176
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "float_truncation",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A count is rebuilt with int(rate * n). int() truncates, so rounding error can lose one. Count directly, or use round()."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "repro.py"
+        },
+        "region": {
+         "startLine": 138
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "priority_claim",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A priority claim (hedged by its author). No comparison with earlier work was found beside it. No literature search was run. Cite the closest earlier work."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "README.md"
+        },
+        "region": {
+         "startLine": 6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

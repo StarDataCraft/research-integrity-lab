@@ -1,0 +1,336 @@
+{
+ "project": "lecun1989-repro",
+ "repo": "karpathy/lecun1989-repro",
+ "commit": "8553f52c8d0a51a4bbbabf98e005cef28a22a36b",
+ "license": "MIT",
+ "role": "well-documented reproducible project",
+ "sources": {
+  "mnist": {
+   "repo": "fgnt/mnist",
+   "commit": "ae608a02b796c9ee908c082585a5f006fe05258e",
+   "why": "mirror of the original MNIST files"
+  }
+ },
+ "test_sizes": {
+  "train": 7291,
+  "test": 2007
+ },
+ "environments": {
+  "torch": {
+   "pip": [
+    "torch==2.16.0",
+    "torchvision==0.29.2",
+    "tensorboardX"
+   ]
+  }
+ },
+ "runs": {
+  "prepro_as_documented": {
+   "cmd": [
+    "python",
+    "prepro.py"
+   ],
+   "env": "torch",
+   "timeout": 120,
+   "purpose": "the README's first command, in a sandbox without network",
+   "fix": "State the data download as a separate step, with checksums."
+  },
+  "author_seed_test_train": {
+   "cmd": [
+    "python",
+    "seeded.py",
+    "test,train",
+    "1337"
+   ],
+   "env": "torch",
+   "timeout": 3000,
+   "vars": {
+    "OMP_NUM_THREADS": "1"
+   },
+   "files": {
+    "seeded.py": "seeded.py",
+    "data/MNIST/raw/train-images-idx3-ubyte": "@mnist/train-images-idx3-ubyte.gz",
+    "data/MNIST/raw/train-labels-idx1-ubyte": "@mnist/train-labels-idx1-ubyte.gz",
+    "data/MNIST/raw/t10k-images-idx3-ubyte": "@mnist/t10k-images-idx3-ubyte.gz",
+    "data/MNIST/raw/t10k-labels-idx1-ubyte": "@mnist/t10k-labels-idx1-ubyte.gz"
+   },
+   "purpose": "full replication with the author's seed, split order test,train"
+  },
+  "author_seed_train_test": {
+   "cmd": [
+    "python",
+    "seeded.py",
+    "train,test",
+    "1337"
+   ],
+   "env": "torch",
+   "timeout": 3000,
+   "vars": {
+    "OMP_NUM_THREADS": "1"
+   },
+   "files": {
+    "seeded.py": "seeded.py",
+    "data/MNIST/raw/train-images-idx3-ubyte": "@mnist/train-images-idx3-ubyte.gz",
+    "data/MNIST/raw/train-labels-idx1-ubyte": "@mnist/train-labels-idx1-ubyte.gz",
+    "data/MNIST/raw/t10k-images-idx3-ubyte": "@mnist/t10k-images-idx3-ubyte.gz",
+    "data/MNIST/raw/t10k-labels-idx1-ubyte": "@mnist/t10k-labels-idx1-ubyte.gz"
+   },
+   "purpose": "full replication with the author's seed, split order train,test"
+  },
+  "seed_1": {
+   "cmd": [
+    "python",
+    "seeded.py",
+    "test,train",
+    "1"
+   ],
+   "env": "torch",
+   "timeout": 3000,
+   "vars": {
+    "OMP_NUM_THREADS": "1"
+   },
+   "files": {
+    "seeded.py": "seeded.py",
+    "data/MNIST/raw/train-images-idx3-ubyte": "@mnist/train-images-idx3-ubyte.gz",
+    "data/MNIST/raw/train-labels-idx1-ubyte": "@mnist/train-labels-idx1-ubyte.gz",
+    "data/MNIST/raw/t10k-images-idx3-ubyte": "@mnist/t10k-images-idx3-ubyte.gz",
+    "data/MNIST/raw/t10k-labels-idx1-ubyte": "@mnist/t10k-labels-idx1-ubyte.gz"
+   },
+   "purpose": "alternative seed 1"
+  },
+  "seed_2": {
+   "cmd": [
+    "python",
+    "seeded.py",
+    "test,train",
+    "2"
+   ],
+   "env": "torch",
+   "timeout": 3000,
+   "vars": {
+    "OMP_NUM_THREADS": "1"
+   },
+   "files": {
+    "seeded.py": "seeded.py",
+    "data/MNIST/raw/train-images-idx3-ubyte": "@mnist/train-images-idx3-ubyte.gz",
+    "data/MNIST/raw/train-labels-idx1-ubyte": "@mnist/train-labels-idx1-ubyte.gz",
+    "data/MNIST/raw/t10k-images-idx3-ubyte": "@mnist/t10k-images-idx3-ubyte.gz",
+    "data/MNIST/raw/t10k-labels-idx1-ubyte": "@mnist/t10k-labels-idx1-ubyte.gz"
+   },
+   "purpose": "alternative seed 2"
+  },
+  "seed_3": {
+   "cmd": [
+    "python",
+    "seeded.py",
+    "test,train",
+    "3"
+   ],
+   "env": "torch",
+   "timeout": 3000,
+   "vars": {
+    "OMP_NUM_THREADS": "1"
+   },
+   "files": {
+    "seeded.py": "seeded.py",
+    "data/MNIST/raw/train-images-idx3-ubyte": "@mnist/train-images-idx3-ubyte.gz",
+    "data/MNIST/raw/train-labels-idx1-ubyte": "@mnist/train-labels-idx1-ubyte.gz",
+    "data/MNIST/raw/t10k-images-idx3-ubyte": "@mnist/t10k-images-idx3-ubyte.gz",
+    "data/MNIST/raw/t10k-labels-idx1-ubyte": "@mnist/t10k-labels-idx1-ubyte.gz"
+   },
+   "purpose": "alternative seed 3"
+  },
+  "seed_4": {
+   "cmd": [
+    "python",
+    "seeded.py",
+    "test,train",
+    "4"
+   ],
+   "env": "torch",
+   "timeout": 3000,
+   "vars": {
+    "OMP_NUM_THREADS": "1"
+   },
+   "files": {
+    "seeded.py": "seeded.py",
+    "data/MNIST/raw/train-images-idx3-ubyte": "@mnist/train-images-idx3-ubyte.gz",
+    "data/MNIST/raw/train-labels-idx1-ubyte": "@mnist/train-labels-idx1-ubyte.gz",
+    "data/MNIST/raw/t10k-images-idx3-ubyte": "@mnist/t10k-images-idx3-ubyte.gz",
+    "data/MNIST/raw/t10k-labels-idx1-ubyte": "@mnist/t10k-labels-idx1-ubyte.gz"
+   },
+   "purpose": "alternative seed 4"
+  },
+  "seed_5": {
+   "cmd": [
+    "python",
+    "seeded.py",
+    "test,train",
+    "5"
+   ],
+   "env": "torch",
+   "timeout": 3000,
+   "vars": {
+    "OMP_NUM_THREADS": "1"
+   },
+   "files": {
+    "seeded.py": "seeded.py",
+    "data/MNIST/raw/train-images-idx3-ubyte": "@mnist/train-images-idx3-ubyte.gz",
+    "data/MNIST/raw/train-labels-idx1-ubyte": "@mnist/train-labels-idx1-ubyte.gz",
+    "data/MNIST/raw/t10k-images-idx3-ubyte": "@mnist/t10k-images-idx3-ubyte.gz",
+    "data/MNIST/raw/t10k-labels-idx1-ubyte": "@mnist/t10k-labels-idx1-ubyte.gz"
+   },
+   "purpose": "alternative seed 5"
+  },
+  "arithmetic": {
+   "cmd": [
+    "python",
+    "arithmetic.py"
+   ],
+   "files": {
+    "arithmetic.py": "arithmetic.py"
+   },
+   "purpose": "recount units, connections and parameters"
+  }
+ },
+ "checks": [
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "error 4\\.09%"
+   },
+   "kind": "attempt",
+   "run": "prepro_as_documented"
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "error 4\\.09%"
+   },
+   "kind": "value",
+   "claimed": "4.09",
+   "measure": [
+    "author_seed_test_train:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "author_seed_train_test:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_1:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_2:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_3:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_4:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_5:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%"
+   ],
+   "what": "Test error after 23 passes: author's seed under both possible split orders, then five other seeds.",
+   "mode": "author code"
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "error 4\\.09%"
+   },
+   "kind": "threat",
+   "measure": "author_seed_test_train:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+   "against": "author_seed_train_test:split test\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+   "min_gap": 0.05,
+   "what": "The author's seed gives two different test errors, depending on the order in which Python happens to visit the set {'train', 'test'} in prepro.py.",
+   "mode": "author code"
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "error 0\\.62%"
+   },
+   "kind": "value",
+   "claimed": "0.62",
+   "measure": [
+    "author_seed_test_train:split train\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "author_seed_train_test:split train\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_1:split train\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_2:split train\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_3:split train\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_4:split train\\D+?[\\d.e-]+\\D+?([\\d.]+)%",
+    "seed_5:split train\\D+?[\\d.e-]+\\D+?([\\d.]+)%"
+   ],
+   "what": "Training error after 23 passes, same seven runs.",
+   "mode": "author code"
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^total: 1256"
+   },
+   "kind": "value",
+   "claimed": "1256",
+   "measure": "arithmetic.units_with_input",
+   "what": "Units recounted from the layer shapes (the total includes the 256 input pixels)."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^total: 1256"
+   },
+   "kind": "value",
+   "claimed": "64,660",
+   "measure": "arithmetic.connections",
+   "what": "Connections recounted from the layer shapes."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^total: 1256"
+   },
+   "kind": "value",
+   "claimed": "9760",
+   "measure": "arithmetic.parameters",
+   "what": "Parameters recounted from the layer shapes."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^H1 has 768"
+   },
+   "kind": "value",
+   "claimed": "1,068",
+   "measure": "arithmetic.h1_par",
+   "what": "H1 parameters recounted."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^H1 has 768"
+   },
+   "kind": "value",
+   "claimed": "19,968",
+   "measure": "arithmetic.h1_conn",
+   "what": "H1 connections recounted."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^H2 contains 192"
+   },
+   "kind": "value",
+   "claimed": "38,592",
+   "measure": "arithmetic.h2_conn",
+   "what": "H2 connections recounted."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^H2 contains 192"
+   },
+   "kind": "value",
+   "claimed": "2,592",
+   "measure": "arithmetic.h2_par",
+   "what": "H2 parameters recounted."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^trained for 23"
+   },
+   "kind": "value",
+   "claimed": "167,693",
+   "measure": "arithmetic.presentations",
+   "what": "23 passes over 7,291 digits."
+  }
+ ]
+}

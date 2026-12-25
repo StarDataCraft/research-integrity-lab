@@ -1,0 +1,553 @@
+{
+ "schema": "ril-claims/1",
+ "project": "compas-analysis",
+ "source": {
+  "repo": "propublica/compas-analysis",
+  "commit": "bafff5da3f2e45eca6c2d5055faad269defd135a",
+  "license": "none stated (linked, not redistributed)",
+  "role": "real project with a published, independently documented data error"
+ },
+ "claims": [
+  {
+   "id": "cla-a0c849014a",
+   "at": "Compas Analysis.ipynb:22",
+   "quote": "Black defendants are 45% more likely than white defendants to receive a …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "missing dependency: setpriv: failed to execute Rscript: No such file or directory",
+     "command": "Rscript -e library(dplyr)"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "45",
+     "measured": 45.28374133823449,
+     "verdict": "exact",
+     "note": "Logistic model refitted; risk ratio from the notebook's own formula.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-379a05589e",
+   "at": "Compas Analysis.ipynb:24",
+   "quote": "Women are 19.4% more likely than men to get a higher score.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "19.4",
+     "measured": 19.47946538834522,
+     "verdict": "truncated",
+     "note": "Logistic model refitted; risk ratio from the notebook's own formula.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-26a2cf57ed",
+   "at": "Compas Analysis.ipynb:26",
+   "quote": "Most surprisingly, people under 25 are 2.5 times as likely to get …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "saved_output",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "Every decimal in the sentence appears in a saved output within two cells of it.",
+     "command": null
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "2.5",
+     "measured": 2.4961195307539548,
+     "verdict": "exact",
+     "note": "Logistic model refitted; risk ratio from the notebook's own formula.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-c5f400c050",
+   "at": "Compas Analysis.ipynb:38",
+   "quote": "The violent score overpredicts recidivism for black defendants by 77.3% compared to …",
+   "status": "partially_verified",
+   "because": "the number reproduces, but an executed check undermines what it is taken to mean",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "77.3",
+     "measured": 77.39274140703158,
+     "verdict": "truncated",
+     "note": "Violent-score model refitted; the ratio itself reproduces.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "threatens",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 28.932038834951456,
+     "verdict": null,
+     "note": "The 77.3% compares how often people receive a Medium or High score, not predicted with observed violence. Within the Medium band the observed rate is higher for black defendants, the opposite of over-prediction in the calibration sense.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-edd7d2d679",
+   "at": "Compas Analysis.ipynb:40",
+   "quote": "Defendands under 25 are 7.4 times as likely to get a higher …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "saved_output",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "Every decimal in the sentence appears in a saved output within two cells of it.",
+     "command": null
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "7.4",
+     "measured": 7.41423199287234,
+     "verdict": "exact",
+     "note": "Violent-score model refitted.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-574a76f171",
+   "at": "Compas Analysis.ipynb:42",
+   "quote": "Due to errors in the underlying jail data, we need to filter …",
+   "status": "contradicted",
+   "because": "an executed check disagrees with the claim",
+   "evidence": [
+    {
+     "direction": "contradicts",
+     "strength": "executed",
+     "claimed": "32",
+     "measured": 63.0,
+     "verdict": "outside",
+     "note": "Rows whose interval does not end after it starts, counted directly.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-b0690c770c",
+   "at": "Compas Analysis.ipynb:42",
+   "quote": "Considering that there are 13,334 total rows in the data, such a …",
+   "status": "contradicted",
+   "because": "an executed check disagrees with the claim",
+   "evidence": [
+    {
+     "direction": "contradicts",
+     "strength": "internal",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "The text says 13,334; no saved output contains it, but one contains 13344, which differs by one digit.",
+     "command": null
+    },
+    {
+     "direction": "contradicts",
+     "strength": "executed",
+     "claimed": "13,334",
+     "measured": 13344.0,
+     "verdict": "outside",
+     "note": "Rows left after that filter; the notebook's own model output also says 13,344.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-f7d8c86964",
+   "at": "Compas Analysis.ipynb:47",
+   "quote": "People placed in the High category are 3.5 times as likely to …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "saved_output",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "Every decimal in the sentence appears in a saved output within two cells of it.",
+     "command": null
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "3.5",
+     "measured": 3.4892700863117803,
+     "verdict": "exact",
+     "note": "Hazard ratio, High against Low.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "63.6",
+     "measured": 63.57778845827443,
+     "verdict": "exact",
+     "note": "Concordance computed from its definition.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-899c3fa90a",
+   "at": "Compas Analysis.ipynb:49",
+   "quote": "COMPAS's decile scores are a bit more accurate at 66%.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "66",
+     "measured": 66.40288949366976,
+     "verdict": "exact",
+     "note": "Concordance of the decile score.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-1a9667ef8f",
+   "at": "Compas Analysis.ipynb:51",
+   "quote": "High risk white defendants are 3.61 more likely than low risk white …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "saved_output",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "Every decimal in the sentence appears in a saved output within two cells of it.",
+     "command": null
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "3.61",
+     "measured": 3.6092666883337587,
+     "verdict": "exact",
+     "note": "Hazard ratio from the race-by-score interaction model.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "2.99",
+     "measured": 2.9854416127631875,
+     "verdict": "exact",
+     "note": "Hazard ratio from the race-by-score interaction model.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-c243e69aa3",
+   "at": "Compas Analysis.ipynb:62",
+   "quote": "Compas's violent recidivism score has a slightly higher overall concordance score of …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "saved_output",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "Every decimal in the sentence appears in a saved output within two cells of it.",
+     "command": null
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "65.1",
+     "measured": 65.05953530490771,
+     "verdict": "exact",
+     "note": "Concordance of the violent score.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-35af96a218",
+   "at": "Compas Analysis.ipynb:74",
+   "quote": "Overall, the false positive rate is 32.35%.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "32.35",
+     "measured": 32.349230381024476,
+     "verdict": "exact",
+     "note": "Rate recounted from the released table.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 32.349230381024476,
+     "verdict": null,
+     "note": "Checked and not confirmed: Dropping the 998 people screened after 1 April 2014 changes this figure.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-48805cccc9",
+   "at": "Compas Analysis.ipynb:76",
+   "quote": "That number is higher for African Americans at 44.85%.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "saved_output",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "Every decimal in the sentence appears in a saved output within two cells of it.",
+     "command": null
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "44.85",
+     "measured": 44.84679665738162,
+     "verdict": "exact",
+     "note": "Rate recounted from the released table.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 44.84679665738162,
+     "verdict": null,
+     "note": "Checked and not confirmed: Dropping the 998 people screened after 1 April 2014 changes this figure.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-ab3ef4f63a",
+   "at": "Compas Analysis.ipynb:78",
+   "quote": "And lower for whites at 23.45%.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "saved_output",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "Every decimal in the sentence appears in a saved output within two cells of it.",
+     "command": null
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "23.45",
+     "measured": 23.45430107526882,
+     "verdict": "exact",
+     "note": "Rate recounted from the released table.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 23.45430107526882,
+     "verdict": null,
+     "note": "Checked and not confirmed: Dropping the 998 people screened after 1 April 2014 changes this figure.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-c59545e56f",
+   "at": "Compas Analysis.ipynb:80",
+   "quote": "Which means under COMPAS black defendants are 91% more likely to get …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "91",
+     "measured": 91.20926483147231,
+     "verdict": "exact",
+     "note": "Ratio of the two false positive rates.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 1.9120926483147231,
+     "verdict": null,
+     "note": "Checked and not confirmed: Dropping the 998 people screened after 1 April 2014 changes this figure.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-e0236c5471",
+   "at": "Compas Analysis.ipynb:81",
+   "quote": "COMPAS scores misclassify white reoffenders as low risk at 70.4% more often …",
+   "status": "partially_verified",
+   "because": "execution reproduced the claim only approximately or in part",
+   "evidence": [
+    {
+     "direction": "partially_supports",
+     "strength": "executed",
+     "claimed": "70.4",
+     "measured": 70.52744438736592,
+     "verdict": "last_digit",
+     "note": "Ratio of the two false negative rates.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 1.7474782608695651,
+     "verdict": null,
+     "note": "Checked and not confirmed: Dropping the 998 people screened after 1 April 2014 changes this figure.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-af9ee47e77",
+   "at": "Compas Analysis.ipynb:91",
+   "quote": "Black defendants are twice as likely to be false positives for a …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "2",
+     "measured": 2.066088840736728,
+     "verdict": "exact",
+     "note": "Authors' code re-run: ratio of false positive rates for the violent score.",
+     "command": "python author_cells.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-82dc5d5163",
+   "at": "Compas Analysis.ipynb:93",
+   "quote": "White defendants are 63% more likely to get a lower score and …",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "63",
+     "measured": 63.20041699244201,
+     "verdict": "exact",
+     "note": "Authors' code re-run: ratio of false negative rates for the violent score.",
+     "command": "python author_cells.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-5e8a9d9180",
+   "at": "Compas Analysis.ipynb:71",
+   "quote": "Among 7,214 scored defendants the two-year recidivism rate is 45%.",
+   "status": "partially_verified",
+   "because": "the number reproduces, but an executed check undermines what it is taken to mean",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "45",
+     "measured": 45.06515109509287,
+     "verdict": "exact",
+     "note": "Rate recounted from the released table.",
+     "command": "python recompute.py"
+    },
+    {
+     "direction": "threatens",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 36.245173745173744,
+     "verdict": null,
+     "note": "All 998 people screened after 1 April 2014 are recidivists: non-recidivists had to be followed for two years, recidivists did not. Applying the same cutoff to both lowers the rate from 45.1% to 36.2%.",
+     "command": "python recompute.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-085e8967d1",
+   "at": "Compas Analysis.ipynb:71",
+   "quote": "The positive predictive value of a Medium or High score is 0.61.",
+   "status": "partially_verified",
+   "because": "the number reproduces, but an executed check undermines what it is taken to mean",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "saved_output",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "Every decimal in the sentence appears in a saved output within two cells of it.",
+     "command": null
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "0.61",
+     "measured": 0.61,
+     "verdict": "exact",
+     "note": "The authors' code prints the same value.",
+     "command": "python author_cells.py"
+    },
+    {
+     "direction": "threatens",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 52.41276911655531,
+     "verdict": null,
+     "note": "With the same two-year cutoff for everyone, the predictive value falls from 61% to 52%.",
+     "command": "python recompute.py"
+    }
+   ]
+  }
+ ],
+ "not_evaluated": 6
+}

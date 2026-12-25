@@ -1,0 +1,209 @@
+{
+ "schema": "ril-claims/1",
+ "project": "lecun1989-repro",
+ "source": {
+  "repo": "karpathy/lecun1989-repro",
+  "commit": "8553f52c8d0a51a4bbbabf98e005cef28a22a36b",
+  "license": "MIT",
+  "role": "well-documented reproducible project"
+ },
+ "claims": [
+  {
+   "id": "cla-05815b175d",
+   "at": "README.md:25",
+   "quote": "eval: split train. loss 4.073383e-03. error 0.62%. misses: 45",
+   "status": "partially_verified",
+   "because": "execution reproduced the claim only approximately or in part",
+   "evidence": [
+    {
+     "direction": "partially_supports",
+     "strength": "executed",
+     "claimed": "0.62",
+     "measured": [
+      0.6,
+      0.85,
+      0.78,
+      0.71,
+      0.82,
+      0.96,
+      0.82
+     ],
+     "verdict": "inside_spread",
+     "note": "Training error after 23 passes, same seven runs.",
+     "command": "python seeded.py test,train 1337"
+    }
+   ]
+  },
+  {
+   "id": "cla-6138ead61c",
+   "at": "README.md:26",
+   "quote": "eval: split test . loss 2.838382e-02. error 4.09%. misses: 82",
+   "status": "partially_verified",
+   "because": "execution reproduced the claim only approximately or in part",
+   "evidence": [
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "missing dataset: needs a download, and the sandbox has no network: RuntimeError: Error downloading train-images-idx3-ubyte.gz:",
+     "command": "python prepro.py"
+    },
+    {
+     "direction": "partially_supports",
+     "strength": "executed",
+     "claimed": "4.09",
+     "measured": [
+      4.24,
+      3.89,
+      3.84,
+      3.79,
+      3.99,
+      4.73,
+      4.43
+     ],
+     "verdict": "inside_spread",
+     "note": "Test error after 23 passes: author's seed under both possible split orders, then five other seeds.",
+     "command": "python seeded.py test,train 1337"
+    },
+    {
+     "direction": "threatens",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 4.24,
+     "verdict": null,
+     "note": "The author's seed gives two different test errors, depending on the order in which Python happens to visit the set {'train', 'test'} in prepro.py.",
+     "command": "python seeded.py test,train 1337"
+    }
+   ]
+  },
+  {
+   "id": "cla-372cd00a1b",
+   "at": "README.md:33",
+   "quote": "eval: split test . loss 1.8e-2. error 5.00%. misses: 102",
+   "status": "contradicted",
+   "because": "the document's own numbers disagree with the claim",
+   "evidence": [
+    {
+     "direction": "contradicts",
+     "strength": "internal",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "102 of 2007 is 5.08%, not the printed 5.00%.",
+     "command": null
+    }
+   ]
+  },
+  {
+   "id": "cla-fd1656235b",
+   "at": "README.md:49",
+   "quote": "H1 has 768 units (8×8×12), 19,968 connections (768×26), 1,068 parameters (768 biases + 25×12 weights)",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "1,068",
+     "measured": 1068.0,
+     "verdict": "exact",
+     "note": "H1 parameters recounted.",
+     "command": "python arithmetic.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "19,968",
+     "measured": 19968.0,
+     "verdict": "exact",
+     "note": "H1 connections recounted.",
+     "command": "python arithmetic.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-4f2b2e82c9",
+   "at": "README.md:51",
+   "quote": "H2 contains 192 units (4×4×12), 38,592 connections (192 units×201 input lines), 2,592 parameters (12×200 weights + 192 biases)",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "38,592",
+     "measured": 38592.0,
+     "verdict": "exact",
+     "note": "H2 connections recounted.",
+     "command": "python arithmetic.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "2,592",
+     "measured": 2592.0,
+     "verdict": "exact",
+     "note": "H2 parameters recounted.",
+     "command": "python arithmetic.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-98ec86076f",
+   "at": "README.md:54",
+   "quote": "total: 1256 units, 64,660 connections, 9760 parameters",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "1256",
+     "measured": 1256.0,
+     "verdict": "exact",
+     "note": "Units recounted from the layer shapes (the total includes the 256 input pixels).",
+     "command": "python arithmetic.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "64,660",
+     "measured": 64660.0,
+     "verdict": "exact",
+     "note": "Connections recounted from the layer shapes.",
+     "command": "python arithmetic.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "9760",
+     "measured": 9760.0,
+     "verdict": "exact",
+     "note": "Parameters recounted from the layer shapes.",
+     "command": "python arithmetic.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-2f2ea0967c",
+   "at": "README.md:63",
+   "quote": "trained for 23 passes over data, measuring train+test error after each pass. total 167,693 presentations (23×7291)",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "167,693",
+     "measured": 167693.0,
+     "verdict": "exact",
+     "note": "23 passes over 7,291 digits.",
+     "command": "python arithmetic.py"
+    }
+   ]
+  }
+ ],
+ "not_evaluated": 15
+}

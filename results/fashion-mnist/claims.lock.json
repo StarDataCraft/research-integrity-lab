@@ -1,0 +1,226 @@
+{
+ "schema": "ril-claims/1",
+ "project": "fashion-mnist",
+ "source": {
+  "repo": "zalandoresearch/fashion-mnist",
+  "commit": "b2617bb6d3ffa2e429640350f613e3291e10b141",
+  "license": "MIT",
+  "role": "real project whose benchmark table has incomplete experimental documentation"
+ },
+ "claims": [
+  {
+   "id": "cla-7fce927d77",
+   "at": "README.md:24",
+   "quote": "Fashion-MNIST is a dataset of Zalando's article images—consisting of a training set of 60,000 examples and a test set of 10,000 examples.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "60,000",
+     "measured": 60000.0,
+     "verdict": "exact",
+     "note": "Training images counted.",
+     "command": "python facts.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "10,000",
+     "measured": 10000.0,
+     "verdict": "exact",
+     "note": "Test images counted.",
+     "command": "python facts.py"
+    },
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": 0,
+     "verdict": null,
+     "note": "Checked and not confirmed: Test images that also occur in the training set.",
+     "command": "python facts.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-2a68bbd5d7",
+   "at": "README.md:24",
+   "quote": "Each example is a 28x28 grayscale image, associated with a label from 10 classes.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "784",
+     "measured": 784.0,
+     "verdict": "exact",
+     "note": "28 x 28 pixels per image.",
+     "command": "python facts.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "10",
+     "measured": 10.0,
+     "verdict": "exact",
+     "note": "Distinct labels counted.",
+     "command": "python facts.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-7b34aaf82b",
+   "at": "README.md:40",
+   "quote": "Classic machine learning algorithms can also achieve 97% easily.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": ">= 97",
+     "measured": 97.06,
+     "verdict": null,
+     "note": "Best of three untuned classical models on MNIST.",
+     "command": "python mnist_classic.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-17e8b22c60",
+   "at": "README.md:146",
+   "quote": "We built an automatic benchmarking system based on scikit-learn that covers 129 classifiers (but no deep learning) with different parameters.",
+   "status": "partially_verified",
+   "because": "execution reproduced the claim only approximately or in part",
+   "evidence": [
+    {
+     "direction": "partially_supports",
+     "strength": "executed",
+     "claimed": "129",
+     "measured": 129.0,
+     "verdict": "exact",
+     "note": "The grid lists 143 settings; the 2017 stack accepts 131. Two of those are Gaussian processes, which need a 60,000 x 60,000 kernel (about 27 GB). Without them the count is 129. That the authors excluded them is our inference.",
+     "command": "python count_valid.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-90a9885ae8",
+   "at": "README.md:159",
+   "quote": "2 Conv+pooling: Fashion test accuracy = 0.916",
+   "status": "inconclusive",
+   "because": "verification was attempted and could not decide",
+   "evidence": [
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "missing dependency: ModuleNotFoundError: No module named 'tensorflow'",
+     "command": "python benchmark/convnet.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-f13b68795e",
+   "at": "README.md:184",
+   "quote": "MLP 256-128-100: Fashion test accuracy = 0.8833",
+   "status": "inconclusive",
+   "because": "verification was attempted and could not decide",
+   "evidence": [
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": "0.8833",
+     "measured": [
+      0.8898,
+      0.8927,
+      0.8885,
+      0.8912,
+      0.8888
+     ],
+     "verdict": "outside",
+     "note": "Same architecture, our own optimiser, scaling and epochs, because the README gives none; five seeds.",
+     "command": "python mlp.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-57f4d6181b",
+   "at": "README.md:59",
+   "quote": "The four released data files have the MD5 checksums listed in the README.",
+   "status": "independently_verified",
+   "because": "reproduced by execution in this lab",
+   "evidence": [
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+     "measured": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+     "verdict": null,
+     "note": "MD5 of train-images.",
+     "command": "python facts.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "25c81989df183df01b3e8a0aad5dffbe",
+     "measured": "25c81989df183df01b3e8a0aad5dffbe",
+     "verdict": null,
+     "note": "MD5 of train-labels.",
+     "command": "python facts.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "bef4ecab320f06d8554ea6380940ec79",
+     "measured": "bef4ecab320f06d8554ea6380940ec79",
+     "verdict": null,
+     "note": "MD5 of t10k-images.",
+     "command": "python facts.py"
+    },
+    {
+     "direction": "supports",
+     "strength": "executed",
+     "claimed": "bb300cfdad3c16e7a12a480ee83cd310",
+     "measured": "bb300cfdad3c16e7a12a480ee83cd310",
+     "verdict": null,
+     "note": "MD5 of t10k-labels.",
+     "command": "python facts.py"
+    }
+   ]
+  },
+  {
+   "id": "cla-a36191d399",
+   "at": "README.md:150",
+   "quote": "You can reproduce the results by running benchmark/runner.py.",
+   "status": "partially_verified",
+   "because": "execution reproduced the claim only approximately or in part",
+   "evidence": [
+    {
+     "direction": "neutral",
+     "strength": "executed",
+     "claimed": null,
+     "measured": null,
+     "verdict": null,
+     "note": "silent failure: module 'time' has no attribute 'clock' Every job failed inside a broad except, and the process still reported no error.",
+     "command": "python run_benchmark.py 60"
+    },
+    {
+     "direction": "partially_supports",
+     "strength": "executed",
+     "claimed": ">= 1",
+     "measured": 17,
+     "verdict": null,
+     "note": "With Python 3.7 and scikit-learn 0.19.2 the benchmark produces results. The published scores are on an external site this lab could not reach, so they were not compared.",
+     "command": "python run_benchmark.py 240"
+    }
+   ]
+  }
+ ],
+ "not_evaluated": 52
+}

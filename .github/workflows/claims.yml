@@ -1,0 +1,26 @@
+name: claims
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 1 * *"     # monthly: a claim that held last month may not hold on this month's software
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      RIL_HOME: /tmp/ril
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -e .[dev]
+      # sudo: the sandbox needs to create namespaces; it then runs code as `nobody`
+      - name: Tests
+        run: sudo env PATH="$PATH" python -m pytest -q
+      - name: Re-execute the COMPAS audit
+        run: sudo env PATH="$PATH" RIL_HOME="$RIL_HOME" python -m ril.cli replay audits/compas/audit.json --fresh
+      - name: Re-derive every verdict from the stored runs
+        run: sudo env PATH="$PATH" RIL_HOME="$RIL_HOME" python -m ril.cli replay audits/compas/audit.json audits/lecun1989/audit.json audits/fashion_mnist/audit.json

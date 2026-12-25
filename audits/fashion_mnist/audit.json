@@ -1,0 +1,291 @@
+{
+ "project": "fashion-mnist",
+ "repo": "zalandoresearch/fashion-mnist",
+ "commit": "b2617bb6d3ffa2e429640350f613e3291e10b141",
+ "license": "MIT",
+ "role": "real project whose benchmark table has incomplete experimental documentation",
+ "sources": {
+  "mnist": {
+   "repo": "fgnt/mnist",
+   "commit": "ae608a02b796c9ee908c082585a5f006fe05258e",
+   "why": "mirror of the original MNIST files"
+  }
+ },
+ "test_sizes": {
+  "*": 10000,
+  "row:Human Performance": 1000
+ },
+ "environments": {
+  "sklearn2017": {
+   "python": "3.7",
+   "pip": [
+    "scikit-learn==0.19.2",
+    "numpy==1.16.6",
+    "scipy==1.2.3",
+    "psutil==5.9.8"
+   ]
+  }
+ },
+ "claims_added_by_auditor": [
+  {
+   "file": "README.md",
+   "line": 59,
+   "text": "The four released data files have the MD5 checksums listed in the README.",
+   "section": "Get the Data"
+  },
+  {
+   "file": "README.md",
+   "line": 150,
+   "text": "You can reproduce the results by running benchmark/runner.py.",
+   "section": "Benchmark"
+  }
+ ],
+ "runs": {
+  "facts": {
+   "cmd": [
+    "python",
+    "facts.py"
+   ],
+   "files": {
+    "facts.py": "facts.py"
+   },
+   "purpose": "count and checksum the released files; look for train/test overlap"
+  },
+  "mnist_classic": {
+   "cmd": [
+    "python",
+    "mnist_classic.py"
+   ],
+   "files": {
+    "mnist_classic.py": "mnist_classic.py",
+    "mnist/train-images-idx3-ubyte": "@mnist/train-images-idx3-ubyte.gz",
+    "mnist/train-labels-idx1-ubyte": "@mnist/train-labels-idx1-ubyte.gz",
+    "mnist/t10k-images-idx3-ubyte": "@mnist/t10k-images-idx3-ubyte.gz",
+    "mnist/t10k-labels-idx1-ubyte": "@mnist/t10k-labels-idx1-ubyte.gz"
+   },
+   "purpose": "three untuned classical models on MNIST",
+   "timeout": 900
+  },
+  "count_2017": {
+   "cmd": [
+    "python",
+    "count_valid.py"
+   ],
+   "env": "sklearn2017",
+   "files": {
+    "count_valid.py": "count_valid.py"
+   },
+   "purpose": "grid entries accepted by scikit-learn 0.19.2 (2017)"
+  },
+  "count_today": {
+   "cmd": [
+    "python",
+    "count_valid.py"
+   ],
+   "files": {
+    "count_valid.py": "count_valid.py"
+   },
+   "purpose": "grid entries accepted by the current scikit-learn"
+  },
+  "benchmark_today": {
+   "cmd": [
+    "python",
+    "run_benchmark.py",
+    "60"
+   ],
+   "files": {
+    "run_benchmark.py": "run_benchmark.py"
+   },
+   "purpose": "the documented benchmark, current Python, 60 s",
+   "timeout": 300,
+   "fix": "Pin Python below 3.8, or replace time.clock()."
+  },
+  "benchmark_2017": {
+   "cmd": [
+    "python",
+    "run_benchmark.py",
+    "240"
+   ],
+   "env": "sklearn2017",
+   "files": {
+    "run_benchmark.py": "run_benchmark.py"
+   },
+   "purpose": "the documented benchmark, 2017 stack, 240 s",
+   "timeout": 600
+  },
+  "convnet_as_linked": {
+   "cmd": [
+    "python",
+    "benchmark/convnet.py"
+   ],
+   "purpose": "the script linked from the 0.916 row",
+   "timeout": 60,
+   "fix": "Pin TensorFlow 1.x."
+  },
+  "mlp": {
+   "cmd": [
+    "python",
+    "mlp.py"
+   ],
+   "files": {
+    "mlp.py": "mlp.py",
+    "facts_read.py": "facts_read.py"
+   },
+   "purpose": "same architecture as the MLP row, our own training settings, five seeds",
+   "timeout": 1800
+  }
+ },
+ "checks": [
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "60,000"
+   },
+   "kind": "value",
+   "claimed": "60,000",
+   "measure": "facts.train_rows",
+   "what": "Training images counted."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "60,000"
+   },
+   "kind": "value",
+   "claimed": "10,000",
+   "measure": "facts.test_rows",
+   "what": "Test images counted."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "60,000"
+   },
+   "kind": "threat",
+   "measure": "facts.exact_test_duplicates",
+   "against": 0,
+   "min_gap": 1,
+   "what": "Test images that also occur in the training set."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^Each example is a 28x28"
+   },
+   "kind": "value",
+   "claimed": "784",
+   "measure": "facts.pixels",
+   "what": "28 x 28 pixels per image."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^Each example is a 28x28"
+   },
+   "kind": "value",
+   "claimed": "10",
+   "measure": "facts.classes",
+   "what": "Distinct labels counted."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "MD5 checksums"
+   },
+   "kind": "equals",
+   "claimed": "8d4fb7e6c68d591d4c3dfef9ec88bf0d",
+   "measure": "facts.md5_train-images",
+   "what": "MD5 of train-images."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "MD5 checksums"
+   },
+   "kind": "equals",
+   "claimed": "25c81989df183df01b3e8a0aad5dffbe",
+   "measure": "facts.md5_train-labels",
+   "what": "MD5 of train-labels."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "MD5 checksums"
+   },
+   "kind": "equals",
+   "claimed": "bef4ecab320f06d8554ea6380940ec79",
+   "measure": "facts.md5_t10k-images",
+   "what": "MD5 of t10k-images."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "MD5 checksums"
+   },
+   "kind": "equals",
+   "claimed": "bb300cfdad3c16e7a12a480ee83cd310",
+   "measure": "facts.md5_t10k-labels",
+   "what": "MD5 of t10k-labels."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^Classic machine learning"
+   },
+   "kind": "at_least",
+   "claimed": "97",
+   "measure": "mnist_classic.mnist_classic_best",
+   "what": "Best of three untuned classical models on MNIST."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "129 classifiers"
+   },
+   "kind": "value",
+   "claimed": "129",
+   "measure": "count_2017.accepted_without_gp",
+   "covers": "part",
+   "what": "The grid lists 143 settings; the 2017 stack accepts 131. Two of those are Gaussian processes, which need a 60,000 x 60,000 kernel (about 27 GB). Without them the count is 129. That the authors excluded them is our inference."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "reproduce the results by running"
+   },
+   "kind": "attempt",
+   "run": "benchmark_today",
+   "note": "Every job failed inside a broad except, and the process still reported no error."
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "reproduce the results by running"
+   },
+   "kind": "at_least",
+   "claimed": "1",
+   "measure": "benchmark_2017.results",
+   "what": "With Python 3.7 and scikit-learn 0.19.2 the benchmark produces results. The published scores are on an external site this lab could not reach, so they were not compared.",
+   "covers": "part"
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^2 Conv\\+pooling: .*0\\.916"
+   },
+   "kind": "attempt",
+   "run": "convnet_as_linked"
+  },
+  {
+   "claim": {
+    "file": "README.md",
+    "match": "^MLP 256-128-100"
+   },
+   "kind": "value",
+   "claimed": "0.8833",
+   "measure": "mlp.mlp_accuracy",
+   "same_protocol": false,
+   "what": "Same architecture, our own optimiser, scaling and epochs, because the README gives none; five seeds."
+  }
+ ]
+}

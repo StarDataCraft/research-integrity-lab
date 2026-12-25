@@ -1,0 +1,20 @@
+{
+ "label": "convnet_as_linked",
+ "command": "python benchmark/convnet.py",
+ "python": "3.13.18",
+ "exit_code": 1,
+ "timed_out": false,
+ "timeout_s": 60,
+ "seconds": 0.22,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {},
+ "lab_files": [],
+ "new_files": {},
+ "stdout": "",
+ "stderr": "Traceback (most recent call last):\n  File \"/tmp/ril-6v6v0w3t/work/benchmark/convnet.py\", line 6, in <module>\n    import tensorflow as tf\nModuleNotFoundError: No module named 'tensorflow'\n",
+ "stdout_sha256": "e3b0c44298fc1c14",
+ "run_id": "run-e372d442bc",
+ "diagnosis": "missing_dependency",
+ "diagnosis_reason": "ModuleNotFoundError: No module named 'tensorflow'",
+ "lab_file_hashes": {}
+}

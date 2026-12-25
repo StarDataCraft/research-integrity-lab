@@ -1,0 +1,351 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "research-integrity-lab",
+     "rules": [
+      {
+       "id": "executed_contradicts"
+      },
+      {
+       "id": "executed_threatens"
+      },
+      {
+       "id": "hazard_or_odds_as_risk"
+      },
+      {
+       "id": "metric_meaning"
+      },
+      {
+       "id": "missing_uncertainty"
+      },
+      {
+       "id": "no_dependency_file"
+      },
+      {
+       "id": "number_not_in_outputs"
+      },
+      {
+       "id": "ratio_wording"
+      },
+      {
+       "id": "run_missing_dependency"
+      },
+      {
+       "id": "unsupported_causal_wording"
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "executed_threatens",
+     "level": "error",
+     "message": {
+      "text": "[confirmed] The 77.3% compares how often people receive a Medium or High score, not predicted with observed violence. Within the Medium band the observed rate is higher for black defendants, the opposite of over-prediction in the calibration sense. Restate the claim with this result beside it."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 38
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "executed_threatens",
+     "level": "error",
+     "message": {
+      "text": "[confirmed] All 998 people screened after 1 April 2014 are recidivists: non-recidivists had to be followed for two years, recidivists did not. Applying the same cutoff to both lowers the rate from 45.1% to 36.2%. Restate the claim with this result beside it."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 71
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "missing_uncertainty",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] 15 of 15 metric claims in this document carry no interval, standard deviation or run count. Report the spread over repeated runs, or an interval from the test-set size."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 22
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "no_dependency_file",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] No file records dependency versions (the code imports ). Commit pinned versions."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "executed_contradicts",
+     "level": "warning",
+     "message": {
+      "text": "[confirmed] Rows whose interval does not end after it starts, counted directly. Restate the claim with this result beside it."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 42
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "number_not_in_outputs",
+     "level": "note",
+     "message": {
+      "text": "[confirmed] The text says 13,334; no saved output contains it, but one contains 13344, which differs by one digit. Correct the text or explain the difference."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 42
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "unsupported_causal_wording",
+     "level": "note",
+     "message": {
+      "text": "[suspected] Causal wording. No intervention or ablation is linked to this sentence. Run the ablation, or describe the relation as an association."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 3
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "hazard_or_odds_as_risk",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A ratio from a regression model is worded as a direct ratio of probabilities. Name the quantity (hazard ratio, adjusted risk ratio) and what it is conditional on."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 22
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "hazard_or_odds_as_risk",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A ratio from a regression model is worded as a direct ratio of probabilities. Name the quantity (hazard ratio, adjusted risk ratio) and what it is conditional on."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 24
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "hazard_or_odds_as_risk",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A ratio from a regression model is worded as a direct ratio of probabilities. Name the quantity (hazard ratio, adjusted risk ratio) and what it is conditional on."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 26
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "metric_meaning",
+     "level": "note",
+     "message": {
+      "text": "[suspected] The sentence interprets a number as over- or under-prediction. Check that the statistic measures calibration, not score level or error rate. Compare predicted with observed rates per score band."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 38
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "hazard_or_odds_as_risk",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A ratio from a regression model is worded as a direct ratio of probabilities. Name the quantity (hazard ratio, adjusted risk ratio) and what it is conditional on."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 40
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "unsupported_causal_wording",
+     "level": "note",
+     "message": {
+      "text": "[suspected] Causal wording. No intervention or ablation is linked to this sentence. Run the ablation, or describe the relation as an association."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 42
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "hazard_or_odds_as_risk",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A ratio from a regression model is worded as a direct ratio of probabilities. Name the quantity (hazard ratio, adjusted risk ratio) and what it is conditional on."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 47
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "hazard_or_odds_as_risk",
+     "level": "note",
+     "message": {
+      "text": "[suspected] A ratio from a regression model is worded as a direct ratio of probabilities. Name the quantity (hazard ratio, adjusted risk ratio) and what it is conditional on."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 51
+        }
+       }
+      }
+     ]
+    },
+    {
+     "ruleId": "ratio_wording",
+     "level": "note",
+     "message": {
+      "text": "[suspected] 'N more likely' can be read as a ratio of N or of N+1. Write 'N times as likely'."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "Compas Analysis.ipynb"
+        },
+        "region": {
+         "startLine": 51
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

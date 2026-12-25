@@ -1,0 +1,1605 @@
+{
+ "first_runs": {
+  "note": "First-run scores, copied from the console before any fix. Kept because later scores on the same cases are development scores.",
+  "external_leakage": {
+   "files": 38,
+   "tp": 11,
+   "fn": 20,
+   "fp": 0,
+   "tn": 7
+  },
+  "controlled_errors": {
+   "injected_found": 30,
+   "injected": 34,
+   "clean_flagged": 4,
+   "clean": 12,
+   "static_only_disguised": "1 of 8",
+   "trace_disguised": "5 of 8",
+   "missed": [
+    "preprocessing_before_split__disguised",
+    "target_leakage__disguised",
+    "temporal_leakage__disguised",
+    "difference_within_noise__2"
+   ],
+   "false_alarms": [
+    "scaler_fitted_on_train",
+    "tuned_on_validation",
+    "refit_after_reporting",
+    "consistent_datasets_table"
+   ]
+  }
+ },
+ "exp1_extraction": {
+  "biomedical_abstracts": {
+   "extractor": {
+    "sentences": 2933,
+    "claims": 571,
+    "tp": 178,
+    "fp": 443,
+    "fn": 393,
+    "precision": 0.287,
+    "recall": 0.312,
+    "f1": 0.299
+   },
+   "baseline_any_number": {
+    "sentences": 2933,
+    "claims": 571,
+    "tp": 180,
+    "fp": 933,
+    "fn": 391,
+    "precision": 0.162,
+    "recall": 0.315,
+    "f1": 0.214
+   },
+   "baseline_every_sentence": {
+    "sentences": 2933,
+    "claims": 571,
+    "tp": 571,
+    "fp": 2362,
+    "fn": 0,
+    "precision": 0.195,
+    "recall": 1.0,
+    "f1": 0.326
+   }
+  },
+  "unseen_readmes": {
+   "extractor": {
+    "sentences": 80,
+    "claims": 7,
+    "tp": 3,
+    "fp": 0,
+    "fn": 4,
+    "precision": 1.0,
+    "recall": 0.429,
+    "f1": 0.6
+   },
+   "baseline_any_number": {
+    "sentences": 80,
+    "claims": 7,
+    "tp": 3,
+    "fp": 17,
+    "fn": 4,
+    "precision": 0.15,
+    "recall": 0.429,
+    "f1": 0.222
+   },
+   "baseline_every_sentence": {
+    "sentences": 80,
+    "claims": 7,
+    "tp": 7,
+    "fp": 73,
+    "fn": 0,
+    "precision": 0.087,
+    "recall": 1.0,
+    "f1": 0.161
+   }
+  },
+  "readme_errors": [
+   {
+    "index": 5,
+    "truth": true,
+    "sentence": "**Update**: The code should be directly runnable with PyTorch v1.0.0 or above (PyTorch v>1"
+   },
+   {
+    "index": 28,
+    "truth": true,
+    "sentence": "By doing so, mixup regularizes the neural network to favor simple linear behavior in-betwe"
+   },
+   {
+    "index": 40,
+    "truth": true,
+    "sentence": "***ROCKET: Exceptionally fast and accurate time series classification using random convolu"
+   },
+   {
+    "index": 45,
+    "truth": true,
+    "sentence": "Using this method, it is possible to train and test a classifier on all 85 \u2018bake off\u2019 data"
+   }
+  ]
+ },
+ "external_leakage": {
+  "development_half": {
+   "files": 19,
+   "tp": 13,
+   "fn": 1,
+   "fp": 0,
+   "tn": 5,
+   "recall": 0.929,
+   "precision": 1.0
+  },
+  "held_out_half": {
+   "files": 19,
+   "tp": 6,
+   "fn": 11,
+   "fp": 0,
+   "tn": 2,
+   "recall": 0.353,
+   "precision": 1.0
+  },
+  "rows": [
+   {
+    "task": "preprocessing",
+    "file": "test0.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     9
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "test1.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "test2.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     12
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "test3.py",
+    "truth": false,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "test4.py",
+    "truth": false,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "titanic0.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_344873.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     240
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_100841.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_334422.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     61
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_132929.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     62
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_194503.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     108
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_362989.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_473437.py",
+    "truth": false,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_205857.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     40,
+     251
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_471253.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_303674.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_1020535.py",
+    "truth": false,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_276778.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_277256.py",
+    "truth": false,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_387986.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     301
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_344814.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     327
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_282393.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     1442
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_175471.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     59
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_248151.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     228
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_273933.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     186
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_424904.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_292583.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     126
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_481597.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_1080148.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     318
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_1090319.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_1255091.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     525
+    ],
+    "error": ""
+   },
+   {
+    "task": "preprocessing",
+    "file": "nb_504.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "overlap",
+    "file": "testOversampler.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     17
+    ],
+    "error": ""
+   },
+   {
+    "task": "overlap",
+    "file": "testOversampler2.py",
+    "truth": false,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "overlap",
+    "file": "yogmoh_news-category.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     189
+    ],
+    "error": ""
+   },
+   {
+    "task": "overlap",
+    "file": "dktalaicha_credit-card-fraud-detection-using-smote-adasyn.py",
+    "truth": true,
+    "found": true,
+    "lines": [
+     1245,
+     1329,
+     1408,
+     1567,
+     1582,
+     1597
+    ],
+    "error": ""
+   },
+   {
+    "task": "overlap",
+    "file": "nb_598984.py",
+    "truth": false,
+    "found": false,
+    "lines": [],
+    "error": ""
+   },
+   {
+    "task": "overlap",
+    "file": "shahules_tackling-class-imbalance.py",
+    "truth": true,
+    "found": false,
+    "lines": [],
+    "error": ""
+   }
+  ]
+ },
+ "exp2_errors": {
+  "development": {
+   "rows": [
+    {
+     "case": "preprocessing_before_split__plain",
+     "injected": "preprocessing_before_split",
+     "static": [
+      "preprocessing_before_split"
+     ],
+     "numbers": [],
+     "trace": [
+      "transformer_saw_test_rows"
+     ],
+     "found_by": [
+      "static",
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "preprocessing_before_split__disguised",
+     "injected": "preprocessing_before_split",
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "selection_before_split__plain",
+     "injected": "selection_before_split",
+     "static": [
+      "preprocessing_before_split"
+     ],
+     "numbers": [],
+     "trace": [
+      "transformer_saw_test_rows"
+     ],
+     "found_by": [
+      "static",
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "selection_before_split__disguised",
+     "injected": "selection_before_split",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "transformer_saw_test_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "tuned_on_test__plain",
+     "injected": "tuned_on_test",
+     "static": [
+      "test_set_selection"
+     ],
+     "numbers": [],
+     "trace": [
+      "test_set_scored_repeatedly"
+     ],
+     "found_by": [
+      "static",
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "tuned_on_test__disguised",
+     "injected": "tuned_on_test",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "test_set_scored_repeatedly"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "trained_on_test__plain",
+     "injected": "trained_on_test",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "model_saw_test_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "trained_on_test__disguised",
+     "injected": "trained_on_test",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "model_saw_test_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "duplicates_across_split__plain",
+     "injected": "duplicates_across_split",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "model_saw_test_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "duplicates_across_split__disguised",
+     "injected": "duplicates_across_split",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "model_saw_test_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "scored_on_training_data__plain",
+     "injected": "scored_on_training_data",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "scored_on_training_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "scored_on_training_data__disguised",
+     "injected": "scored_on_training_data",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "scored_on_training_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "target_leakage__plain",
+     "injected": "target_leakage",
+     "static": [
+      "target_leakage"
+     ],
+     "numbers": [],
+     "trace": [
+      "feature_equals_target"
+     ],
+     "found_by": [
+      "static",
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "target_leakage__disguised",
+     "injected": "target_leakage",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "feature_equals_target"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "temporal_leakage__plain",
+     "injected": "temporal_leakage",
+     "static": [
+      "temporal_leakage"
+     ],
+     "numbers": [],
+     "trace": [],
+     "found_by": [
+      "static"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "temporal_leakage__disguised",
+     "injected": "temporal_leakage",
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "too_few_runs__1",
+     "injected": "too_few_runs",
+     "static": [],
+     "numbers": [
+      "too_few_runs"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "too_few_runs__2",
+     "injected": "too_few_runs",
+     "static": [],
+     "numbers": [
+      "difference_within_noise",
+      "too_few_runs"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "difference_within_noise__1",
+     "injected": "difference_within_noise",
+     "static": [],
+     "numbers": [
+      "difference_within_noise"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "difference_within_noise__2",
+     "injected": "difference_within_noise",
+     "static": [],
+     "numbers": [
+      "difference_within_noise"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "misleading_aggregate__1",
+     "injected": "misleading_aggregate",
+     "static": [],
+     "numbers": [
+      "misleading_aggregate"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "misleading_aggregate__2",
+     "injected": "misleading_aggregate",
+     "static": [],
+     "numbers": [
+      "misleading_aggregate"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "unequal_datasets__1",
+     "injected": "unequal_datasets",
+     "static": [],
+     "numbers": [
+      "unequal_datasets"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "unequal_datasets__2",
+     "injected": "unequal_datasets",
+     "static": [],
+     "numbers": [
+      "unequal_datasets"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "best_of_many__1",
+     "injected": "best_of_many",
+     "static": [],
+     "numbers": [
+      "difference_within_noise"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "best_of_many__2",
+     "injected": "best_of_many",
+     "static": [],
+     "numbers": [
+      "difference_within_noise"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "causal_wording__1",
+     "injected": "causal_wording",
+     "static": [],
+     "numbers": [
+      "unsupported_causal_wording"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "causal_wording__2",
+     "injected": "causal_wording",
+     "static": [],
+     "numbers": [
+      "unsupported_causal_wording"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "percent_count_mismatch__1",
+     "injected": "percent_count_mismatch",
+     "static": [],
+     "numbers": [
+      "percent_count_mismatch"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "percent_count_mismatch__2",
+     "injected": "percent_count_mismatch",
+     "static": [],
+     "numbers": [
+      "percent_count_mismatch"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "ambiguous_percentage__1",
+     "injected": "ambiguous_percentage",
+     "static": [],
+     "numbers": [
+      "absolute_or_relative"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "ambiguous_percentage__2",
+     "injected": "ambiguous_percentage",
+     "static": [],
+     "numbers": [
+      "absolute_or_relative"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "leaderboard_overread__1",
+     "injected": "leaderboard_overread",
+     "static": [],
+     "numbers": [
+      "leaderboard_resolution"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "leaderboard_overread__2",
+     "injected": "leaderboard_overread",
+     "static": [],
+     "numbers": [
+      "leaderboard_resolution"
+     ],
+     "trace": [],
+     "found_by": [
+      "numbers"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "clean__pipeline_after_split",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__scaler_fitted_on_train",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__tuned_on_validation",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__selection_inside_cv",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__refit_after_reporting",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__manual_scaling_done_right",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__chronological_split",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__clear_improvement_table",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__consistent_datasets_table",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__careful_text",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__consistent_count_text",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__resolved_leaderboard",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    }
+   ],
+   "summary": {
+    "injected": {
+     "found": 32,
+     "of": 34
+    },
+    "scripts_static": {
+     "found": 5,
+     "of": 16
+    },
+    "scripts_trace": {
+     "found": 13,
+     "of": 16
+    },
+    "plain": {
+     "found": 8,
+     "of": 8
+    },
+    "disguised": {
+     "found": 6,
+     "of": 8
+    },
+    "disguised_static": {
+     "found": 0,
+     "of": 8
+    },
+    "disguised_trace": {
+     "found": 6,
+     "of": 8
+    },
+    "clean_flagged": {
+     "found": 0,
+     "of": 12
+    },
+    "missed": [
+     "preprocessing_before_split__disguised",
+     "temporal_leakage__disguised"
+    ],
+    "false_alarms": []
+   }
+  },
+  "fresh": {
+   "rows": [
+    {
+     "case": "preprocessing_before_split__fresh",
+     "injected": "preprocessing_before_split",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "transformer_saw_test_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "preprocessing_before_split_2__fresh",
+     "injected": "preprocessing_before_split",
+     "static": [
+      "preprocessing_before_split"
+     ],
+     "numbers": [],
+     "trace": [
+      "transformer_saw_test_rows"
+     ],
+     "found_by": [
+      "static",
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "tuned_on_test__fresh",
+     "injected": "tuned_on_test",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "test_set_scored_repeatedly"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "tuned_on_test_2__fresh",
+     "injected": "tuned_on_test",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "test_set_scored_repeatedly"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "trained_on_test__fresh",
+     "injected": "trained_on_test",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "model_saw_test_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "duplicates_across_split__fresh",
+     "injected": "duplicates_across_split",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "model_saw_test_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "scored_on_training_data__fresh",
+     "injected": "scored_on_training_data",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "scored_on_training_rows"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "target_leakage__fresh",
+     "injected": "target_leakage",
+     "static": [],
+     "numbers": [],
+     "trace": [
+      "feature_equals_target"
+     ],
+     "found_by": [
+      "trace"
+     ],
+     "any_error_reported": true
+    },
+    {
+     "case": "temporal_leakage__fresh",
+     "injected": "temporal_leakage",
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "group_overlap__fresh",
+     "injected": "group_overlap",
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__gridsearch_on_train",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__two_planned_models",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__three_way_split",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__log_transform_first",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__training_score_also_shown",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    },
+    {
+     "case": "clean__nested_cv",
+     "injected": null,
+     "static": [],
+     "numbers": [],
+     "trace": [],
+     "found_by": [],
+     "any_error_reported": false
+    }
+   ],
+   "summary": {
+    "injected": {
+     "found": 8,
+     "of": 10
+    },
+    "scripts_static": {
+     "found": 1,
+     "of": 10
+    },
+    "scripts_trace": {
+     "found": 8,
+     "of": 10
+    },
+    "plain": {
+     "found": 0,
+     "of": 0
+    },
+    "disguised": {
+     "found": 0,
+     "of": 0
+    },
+    "disguised_static": {
+     "found": 0,
+     "of": 0
+    },
+    "disguised_trace": {
+     "found": 0,
+     "of": 0
+    },
+    "clean_flagged": {
+     "found": 0,
+     "of": 6
+    },
+    "missed": [
+     "temporal_leakage__fresh",
+     "group_overlap__fresh"
+    ],
+    "false_alarms": []
+   }
+  }
+ },
+ "exp3_failures": {
+  "rows": [
+   {
+    "case": "prints_claimed_value",
+    "expected": "successful_replication",
+    "got": "successful_replication",
+    "exit_code_only": "successful_replication",
+    "ok": true,
+    "reason": "exit code 0"
+   },
+   {
+    "case": "rounds_to_claimed",
+    "expected": "successful_replication",
+    "got": "successful_replication",
+    "exit_code_only": "successful_replication",
+    "ok": true,
+    "reason": "exit code 0"
+   },
+   {
+    "case": "different_value",
+    "expected": "numerical_discrepancy",
+    "got": "numerical_discrepancy",
+    "exit_code_only": "successful_replication",
+    "ok": true,
+    "reason": "exit code 0"
+   },
+   {
+    "case": "sign_flipped",
+    "expected": "numerical_discrepancy",
+    "got": "numerical_discrepancy",
+    "exit_code_only": "successful_replication",
+    "ok": true,
+    "reason": "exit code 0"
+   },
+   {
+    "case": "missing_package",
+    "expected": "missing_dependency",
+    "got": "missing_dependency",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "ModuleNotFoundError: No module named 'lightgbm_nonexistent'"
+   },
+   {
+    "case": "missing_subpackage",
+    "expected": "missing_dependency",
+    "got": "missing_dependency",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "ModuleNotFoundError: No module named 'sktime_missing'"
+   },
+   {
+    "case": "missing_binary",
+    "expected": "missing_dependency",
+    "got": "missing_dependency",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "/bin/sh: 1: Rscript_x: not found"
+   },
+   {
+    "case": "missing_csv",
+    "expected": "missing_dataset",
+    "got": "missing_dataset",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "FileNotFoundError: [Errno 2] No such file or directory: 'data/train.csv'"
+   },
+   {
+    "case": "missing_weights",
+    "expected": "missing_dataset",
+    "got": "missing_dataset",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "FileNotFoundError: [Errno 2] No such file or directory: 'weights/model_best.pth'"
+   },
+   {
+    "case": "download_blocked",
+    "expected": "missing_dataset",
+    "got": "missing_dataset",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "needs a download, and the sandbox has no network: urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+   },
+   {
+    "case": "openml_blocked",
+    "expected": "missing_dataset",
+    "got": "missing_dataset",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "needs a download, and the sandbox has no network: urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+   },
+   {
+    "case": "removed_time_clock",
+    "expected": "environment_failure",
+    "got": "environment_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "API absent from the installed versions: AttributeError: module 'time' has no attribute 'clock'"
+   },
+   {
+    "case": "removed_np_float",
+    "expected": "environment_failure",
+    "got": "environment_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "API absent from the installed versions: AttributeError: module 'numpy' has no attribute 'float'."
+   },
+   {
+    "case": "removed_sklearn_module",
+    "expected": "environment_failure",
+    "got": "missing_dependency",
+    "exit_code_only": "implementation_failure",
+    "ok": false,
+    "reason": "ModuleNotFoundError: No module named 'sklearn.cross_validation'"
+   },
+   {
+    "case": "removed_keyword",
+    "expected": "environment_failure",
+    "got": "environment_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "API absent from the installed versions: TypeError: SGDClassifier.__init__() got an unexpected keyword argument 'n_iter'"
+   },
+   {
+    "case": "python2_print",
+    "expected": "environment_failure",
+    "got": "environment_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "Python 2 source: SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?"
+   },
+   {
+    "case": "removed_stdlib",
+    "expected": "environment_failure",
+    "got": "environment_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "standard-library module removed from this Python: ModuleNotFoundError: No module named 'imp'"
+   },
+   {
+    "case": "needs_gpu",
+    "expected": "environment_failure",
+    "got": "environment_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "needs hardware this lab does not have: RuntimeError: Found no NVIDIA driver on your system. CUDA is required"
+   },
+   {
+    "case": "shape_bug",
+    "expected": "implementation_failure",
+    "got": "implementation_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 4)"
+   },
+   {
+    "case": "name_error",
+    "expected": "implementation_failure",
+    "got": "implementation_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "NameError: name 'undefined_variable' is not defined"
+   },
+   {
+    "case": "assertion",
+    "expected": "implementation_failure",
+    "got": "implementation_failure",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "AssertionError: bad batch"
+   },
+   {
+    "case": "needs_arguments",
+    "expected": "insufficient_information",
+    "got": "insufficient_information",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "required arguments are not documented: main.py: error: the following arguments are required: --config"
+   },
+   {
+    "case": "needs_env_var",
+    "expected": "insufficient_information",
+    "got": "insufficient_information",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "undocumented environment variable: KeyError: 'EXPERIMENT_ROOT'"
+   },
+   {
+    "case": "swallowed_error",
+    "expected": "silent_failure",
+    "got": "silent_failure",
+    "exit_code_only": "successful_replication",
+    "ok": true,
+    "reason": "exit code 0, but the log contains a swallowed failure: ERROR:root:job failed! reason: division by zero"
+   },
+   {
+    "case": "endless",
+    "expected": "resource_limit",
+    "got": "resource_limit",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "killed after 20 s"
+   },
+   {
+    "case": "too_much_memory",
+    "expected": "resource_limit",
+    "got": "resource_limit",
+    "exit_code_only": "implementation_failure",
+    "ok": true,
+    "reason": "numpy._core._exceptions._ArrayMemoryError: Unable to allocate 298. GiB for an array with shape (200000, 200000) and data type float64"
+   }
+  ],
+  "correct": 25,
+  "of": 26,
+  "exit_code_correct": 5,
+  "implementation_vs_dependency": {
+   "correct": 6,
+   "of": 6
+  },
+  "wrong": [
+   [
+    "removed_sklearn_module",
+    "environment_failure",
+    "missing_dependency"
+   ]
+  ]
+ },
+ "exp4_priority": {
+  "claims": 35,
+  "problems": 7,
+  "area_risk": 0.662,
+  "area_document": 0.616,
+  "area_random": 0.514,
+  "p_random_at_least_as_good": 0.064,
+  "checks_to_find_half": {
+   "risk": 14,
+   "document": 19,
+   "random": 18.0
+  },
+  "curve_risk": [
+   0.033,
+   0.062,
+   0.091,
+   0.118,
+   0.143,
+   0.186,
+   0.23,
+   0.273,
+   0.317,
+   0.36,
+   0.402,
+   0.442,
+   0.485,
+   0.527,
+   0.571,
+   0.643,
+   0.712,
+   0.787,
+   0.858,
+   0.93,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "exp5_review": {
+  "cases": 62,
+  "committee": {
+   "remarks": 46,
+   "right": 45,
+   "share_right": 0.978,
+   "problems_found": 40,
+   "problems": 44
+  },
+  "generic": {
+   "remarks": 620,
+   "right": 44,
+   "share_right": 0.071,
+   "problems_found": 44,
+   "problems": 44
+  }
+ }
+}

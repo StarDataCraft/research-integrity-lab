@@ -1,0 +1,26 @@
+{
+ "label": "mlp",
+ "command": "python mlp.py",
+ "python": "3.13.18",
+ "exit_code": 0,
+ "timed_out": false,
+ "timeout_s": 1800,
+ "seconds": 299.43,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {},
+ "lab_files": [
+  "facts_read.py",
+  "mlp.py"
+ ],
+ "new_files": {},
+ "stdout": "0 0.8898\n1 0.8927\n2 0.8885\n3 0.8912\n4 0.8888\nRIL {\"mlp_accuracy\": [0.8898, 0.8927, 0.8885, 0.8912, 0.8888]}\n",
+ "stderr": "",
+ "stdout_sha256": "7d062d4b02067f14",
+ "run_id": "run-b3fe64bf88",
+ "diagnosis": "completed",
+ "diagnosis_reason": "exit code 0",
+ "lab_file_hashes": {
+  "mlp.py": "e8e8eba31954b4a4",
+  "facts_read.py": "188e64f23ce3e501"
+ }
+}

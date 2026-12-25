@@ -1,0 +1,24 @@
+{
+ "label": "author_cells",
+ "command": "python author_cells.py",
+ "python": "3.13.18",
+ "exit_code": 0,
+ "timed_out": false,
+ "timeout_s": 600,
+ "seconds": 0.44,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {},
+ "lab_files": [
+  "author_cells.py"
+ ],
+ "new_files": {},
+ "stdout": "[cell 10]\nBlack defendants: 51.44%\nWhite defendants: 34.07%\nHispanic defendants: 8.25%\nAsian defendants: 0.50%\nNative American defendants: 0.18%\n[cell 14]\nMen: 80.96%\nWomen: 19.04%\n[cell 52]\nBlack High Hazard: 2.99\nWhite High Hazard: 3.61\nBlack Medium Hazard: 1.95\nWhite Medium Hazard: 2.32\n[cell 70]\n[cell 71]\nAll defendants\n           \tLow\tHigh\nSurvived   \t2681\t1282\t0.55\nRecidivated\t1216\t2035\t0.45\nTotal: 7214.00\nFalse positive rate: 32.35\nFalse negative rate: 37.40\nSpecificity: 0.68\nSensitivity: 0.63\nPrevalence: 0.45\nPPV: 0.61\nNPV: 0.69\nLR+: 1.94\nLR-: 0.55\n[cell 72]\nTotal pop: 7214\n[cell 73]\nAverage followup time 622.87 (sd 392.19)\nMedian followup time 766\n[cell 75]\nBlack defendants\n           \tLow\tHigh\nSurvived   \t990\t805\t0.49\nRecidivated\t532\t1369\t0.51\nTotal: 3696.00\nFalse positive rate: 44.85\nFalse negative rate: 27.99\nSpecificity: 0.55\nSensitivity: 0.72\nPrevalence: 0.51\nPPV: 0.63\nNPV: 0.65\nLR+: 1.61\nLR-: 0.51\n[cell 77]\nWhite defendants\n           \tLow\tHigh\nSurvived   \t1139\t349\t0.61\nRecidivated\t461\t505\t0.39\nTotal: 2454.00\nFalse positive rate: 23.45\nFalse negative rate: 47.72\nSpecificity: 0.77\nSensitivity: 0.52\nPrevalence: 0.39\nPPV: 0.59\nNPV: 0.71\nLR+: 2.23\nLR-: 0.62\n[cell 79]\n1.9125799573560769\n[cell 82]\n1.7048946052161487\n[cell 83]\n           \tLow\tHigh\nSurvived   \t1407\t81\t0.61\nRecidivated\t771\t195\t0.39\nTotal: 2454.00\nFalse positive rate: 5.44\nFalse negative rate: 79.81\nSpecificity: 0.95\nSensitivity: 0.20\nPrevalence: 0.39\nPPV: 0.71\nNPV: 0.65\nLR+: 3.71\nLR-: 0.84\n[cell 84]\n           \tLow\tHigh\nSurvived   \t1511\t284\t0.49\nRecidivated\t1160\t741\t0.51\nTotal: 3696.00\nFalse positive rate: 15.82\nFalse negative rate: 61.02\nSpecificity: 0.84\nSensitivity: 0.39\nPrevalence: 0.51\nPPV: 0.72\nNPV: 0.57\nLR+: 2.46\nLR-: 0.72\n[cell 86]\n[cell 87]\nAll defendants\n           \tLow\tHigh\nSurvived   \t4121\t1597\t0.89\nRecidivated\t347\t389\t0.11\nTotal: 6454.00\nFalse positive rate: 27.93\nFalse negative rate: 47.15\nSpecificity: 0.72\nSensitivity: 0.53\nPrevalence: 0.11\nPPV: 0.20\nNPV: 0.92\nLR+: 1.89\nLR-: 0.65\n[cell 89]\nBlack defendants\n           \tLow\tHigh\nSurvived   \t1692\t1043\t0.86\nRecidivated\t170\t273\t0.14\nTotal: 3178.00\nFalse positive rate: 38.14\nFalse negative rate: 38.37\nSpecificity: 0.62\nSensitivity: 0.62\nPrevalence: 0.14\nPPV: 0.21\nNPV: 0.91\nLR+: 1.62\nLR-: 0.62\n[cell 90]\nWhite defendants\n           \tLow\tHigh\nSurvived   \t1679\t380\t0.91\nRecidivated\t129\t77\t0.09\nTotal: 2265.00\nFalse positive rate: 18.46\nFalse negative rate: 62.62\nSpecificity: 0.82\nSensitivity: 0.37\nPrevalence: 0.09\nPPV: 0.17\nNPV: 0.93\nLR+: 2.03\nLR-: 0.77\n[cell 92]\n2.066088840736728\n[cell 94]\n1.63200416992442\n",
+ "stderr": "",
+ "stdout_sha256": "9b667abd580b46a8",
+ "run_id": "run-7078409946",
+ "diagnosis": "completed",
+ "diagnosis_reason": "exit code 0",
+ "lab_file_hashes": {
+  "author_cells.py": "cfa80c1cf027f92e"
+ }
+}

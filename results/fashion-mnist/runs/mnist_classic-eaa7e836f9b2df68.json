@@ -1,0 +1,32 @@
+{
+ "label": "mnist_classic",
+ "command": "python mnist_classic.py",
+ "python": "3.13.18",
+ "exit_code": 0,
+ "timed_out": false,
+ "timeout_s": 900,
+ "seconds": 46.48,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {},
+ "lab_files": [
+  "mnist/t10k-images-idx3-ubyte",
+  "mnist/t10k-labels-idx1-ubyte",
+  "mnist/train-images-idx3-ubyte",
+  "mnist/train-labels-idx1-ubyte",
+  "mnist_classic.py"
+ ],
+ "new_files": {},
+ "stdout": "RIL {\"mnist_knn3\": 97.05, \"mnist_random_forest\": 97.05, \"mnist_extra_trees\": 97.06}\nRIL {\"mnist_classic_best\": 97.06, \"mnist_classic_over97\": 3, \"tried\": 3}\n",
+ "stderr": "",
+ "stdout_sha256": "88ac948a20444d6d",
+ "run_id": "run-bb2fe6b08f",
+ "diagnosis": "completed",
+ "diagnosis_reason": "exit code 0",
+ "lab_file_hashes": {
+  "mnist_classic.py": "ac082988b4c9edc0",
+  "mnist/train-images-idx3-ubyte": "ba891046e6505d7a",
+  "mnist/train-labels-idx1-ubyte": "65a50cbbf4e906d7",
+  "mnist/t10k-images-idx3-ubyte": "0fa7898d509279e4",
+  "mnist/t10k-labels-idx1-ubyte": "ff7bcfd416de3373"
+ }
+}

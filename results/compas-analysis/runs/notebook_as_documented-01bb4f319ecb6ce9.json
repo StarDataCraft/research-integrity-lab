@@ -1,0 +1,20 @@
+{
+ "label": "notebook_as_documented",
+ "command": "Rscript -e library(dplyr)",
+ "python": "3.13.18",
+ "exit_code": 127,
+ "timed_out": false,
+ "timeout_s": 30,
+ "seconds": 0.01,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {},
+ "lab_files": [],
+ "new_files": {},
+ "stdout": "",
+ "stderr": "setpriv: failed to execute Rscript: No such file or directory\n",
+ "stdout_sha256": "e3b0c44298fc1c14",
+ "run_id": "run-c6c4231e19",
+ "diagnosis": "missing_dependency",
+ "diagnosis_reason": "setpriv: failed to execute Rscript: No such file or directory",
+ "lab_file_hashes": {}
+}

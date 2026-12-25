@@ -1,0 +1,125 @@
+{
+ "sound_claim": {
+  "claim": "random forest reaches 0.900",
+  "challenges": [
+   {
+    "name": "other_splits",
+    "question": "Does the score hold on other random splits?",
+    "fails_if": "the claim exceeds every one of the repeat scores",
+    "result": "claim_survived",
+    "detail": {
+     "claimed": 0.9,
+     "mean": 0.8886666666666667,
+     "low": 0.8533333333333334,
+     "high": 0.9333333333333333
+    }
+   },
+   {
+    "name": "shuffled_labels",
+    "question": "Does the pipeline score well when labels carry no information?",
+    "fails_if": "it beats the majority class by over 5 points",
+    "result": "claim_survived",
+    "detail": {
+     "shuffled_label_score": 0.4873333333333334,
+     "majority": 0.5
+    }
+   },
+   {
+    "name": "simpler_baseline",
+    "question": "Does a plain logistic regression do as well?",
+    "fails_if": "the model's mean is not above it",
+    "result": "claim_survived",
+    "detail": {
+     "logistic": 0.8453333333333333,
+     "model": 0.8886666666666667,
+     "majority": 0.5
+    }
+   },
+   {
+    "name": "drop_strongest_feature",
+    "question": "Does one feature carry the whole result (possible target leakage)?",
+    "fails_if": "a single feature scores over 0.97 alone and removing it costs over 10 points",
+    "result": "claim_survived",
+    "detail": {
+     "feature": 3,
+     "alone": 0.7444444444444445,
+     "without_it": 0.7666666666666666,
+     "with_it": 0.8886666666666667
+    }
+   },
+   {
+    "name": "input_noise",
+    "question": "Does the gain survive noise of 0.1 standard deviations?",
+    "fails_if": "over half of the gain over the majority class is lost",
+    "result": "claim_survived",
+    "detail": {
+     "noisy": 0.8853333333333333,
+     "clean": 0.8886666666666667,
+     "share_of_gain_lost": 0.008576329331046509
+    }
+   }
+  ]
+ },
+ "leaky_claim": {
+  "claim": "logistic regression reaches 0.933 (labels are pure noise)",
+  "challenges": [
+   {
+    "name": "other_splits",
+    "question": "Does the score hold on other random splits?",
+    "fails_if": "the claim exceeds every one of the repeat scores",
+    "result": "claim_survived",
+    "detail": {
+     "claimed": 0.9333333333333333,
+     "mean": 0.8700000000000001,
+     "low": 0.8,
+     "high": 0.9666666666666667
+    }
+   },
+   {
+    "name": "shuffled_labels",
+    "question": "Does the pipeline score well when labels carry no information?",
+    "fails_if": "it beats the majority class by over 5 points",
+    "result": "claim_survived",
+    "detail": {
+     "shuffled_label_score": 0.46333333333333326,
+     "majority": 0.5
+    }
+   },
+   {
+    "name": "simpler_baseline",
+    "question": "Does a plain logistic regression do as well?",
+    "fails_if": "the model's mean is not above it",
+    "result": "claim_challenged",
+    "detail": {
+     "logistic": 0.8733333333333334,
+     "model": 0.8700000000000001,
+     "majority": 0.5
+    }
+   },
+   {
+    "name": "drop_strongest_feature",
+    "question": "Does one feature carry the whole result (possible target leakage)?",
+    "fails_if": "a single feature scores over 0.97 alone and removing it costs over 10 points",
+    "result": "claim_survived",
+    "detail": {
+     "feature": 3,
+     "alone": 0.6777777777777777,
+     "without_it": 0.8733333333333334,
+     "with_it": 0.8700000000000001
+    }
+   },
+   {
+    "name": "input_noise",
+    "question": "Does the gain survive noise of 0.1 standard deviations?",
+    "fails_if": "over half of the gain over the majority class is lost",
+    "result": "claim_survived",
+    "detail": {
+     "noisy": 0.8766666666666667,
+     "clean": 0.8700000000000001,
+     "share_of_gain_lost": -0.01801801801801783
+    }
+   }
+  ],
+  "fresh_rows": 0.4845
+ }
+}

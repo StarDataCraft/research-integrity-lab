@@ -1,0 +1,24 @@
+{
+ "label": "facts",
+ "command": "python facts.py",
+ "python": "3.13.18",
+ "exit_code": 0,
+ "timed_out": false,
+ "timeout_s": 600,
+ "seconds": 9.41,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {},
+ "lab_files": [
+  "facts.py"
+ ],
+ "new_files": {},
+ "stdout": "RIL {\"train_rows\": 60000, \"test_rows\": 10000, \"pixels\": 784, \"classes\": 10, \"test_class_counts\": [1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]}\nRIL {\"md5_train-images\": \"8d4fb7e6c68d591d4c3dfef9ec88bf0d\"}\nRIL {\"md5_train-labels\": \"25c81989df183df01b3e8a0aad5dffbe\"}\nRIL {\"md5_t10k-images\": \"bef4ecab320f06d8554ea6380940ec79\"}\nRIL {\"md5_t10k-labels\": \"bb300cfdad3c16e7a12a480ee83cd310\"}\nRIL {\"classifier_configurations\": 143, \"classifier_types\": 14, \"per_type\": {\"PassiveAggressiveClassifier\": 3, \"SGDClassifier\": 15, \"Perceptron\": 3, \"DecisionTreeClassifier\": 12, \"RandomForestClassifier\": 18, \"LogisticRegression\": 12, \"MLPClassifier\": 8, \"KNeighborsClassifier\": 12, \"SVC\": 12, \"GaussianNB\": 1, \"ExtraTreeClassifier\": 12, \"GaussianProcessClassifier\": 2, \"GradientBoostingClassifier\": 9, \"LinearSVC\": 24}}\nRIL {\"exact_test_duplicates\": 0, \"exact_train_repeats\": 0}\nRIL {\"near_test_duplicates\": 5, \"near_duplicates_with_other_label\": 0, \"nearest_neighbour_accuracy\": 0.8497}\n",
+ "stderr": "",
+ "stdout_sha256": "aa2dcb42537d0e2d",
+ "run_id": "run-bf01e11294",
+ "diagnosis": "completed",
+ "diagnosis_reason": "exit code 0",
+ "lab_file_hashes": {
+  "facts.py": "ed3ba70e82b79739"
+ }
+}

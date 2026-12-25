@@ -1,0 +1,6 @@
+{"note": "First-run scores, copied from the console before any fix. Kept because later scores on the same cases are development scores.",
+ "external_leakage": {"files": 38, "tp": 11, "fn": 20, "fp": 0, "tn": 7},
+ "controlled_errors": {"injected_found": 30, "injected": 34, "clean_flagged": 4, "clean": 12,
+  "static_only_disguised": "1 of 8", "trace_disguised": "5 of 8",
+  "missed": ["preprocessing_before_split__disguised", "target_leakage__disguised", "temporal_leakage__disguised", "difference_within_noise__2"],
+  "false_alarms": ["scaler_fitted_on_train", "tuned_on_validation", "refit_after_reporting", "consistent_datasets_table"]}}

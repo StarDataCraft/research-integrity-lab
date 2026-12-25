@@ -1,0 +1,42 @@
+{
+ "label": "seed_2",
+ "command": "python seeded.py test,train 2",
+ "python": "3.13.18",
+ "exit_code": 0,
+ "timed_out": false,
+ "timeout_s": 3000,
+ "seconds": 281.07,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {
+  "OMP_NUM_THREADS": "1"
+ },
+ "lab_files": [
+  "data/MNIST/raw/t10k-images-idx3-ubyte",
+  "data/MNIST/raw/t10k-labels-idx1-ubyte",
+  "data/MNIST/raw/train-images-idx3-ubyte",
+  "data/MNIST/raw/train-labels-idx1-ubyte",
+  "seeded.py"
+ ],
+ "new_files": {
+  "train1989.pt": "32480ad5382180ad",
+  "test1989.pt": "cd8b8d7a41765b5d",
+  "repro_lab.py": "9217d346acb5854f",
+  "prepro_lab.py": "de70aacff49fc7d3",
+  "out/base/model.pt": "3a95a1e6bf01fdd5",
+  "out/base/args.json": "9075bcbdac98d480",
+  "out/base/events.out.tfevents.1798186246.vm": "d5b2ec8fb16040a9"
+ },
+ "stdout": "LAB order=test,train seed=2\n{'learning_rate': 0.03, 'output_dir': 'out/base'}\nmodel stats:\n# params:       9760\n# MACs:         63660\n# activations:  1000\n1\neval: split train. loss 6.500235e-02. error 9.77%. misses: 711\neval: split test . loss 6.393083e-02. error 9.97%. misses: 199\n2\neval: split train. loss 4.085003e-02. error 6.01%. misses: 438\neval: split test . loss 4.256487e-02. error 6.28%. misses: 125\n3\neval: split train. loss 3.478875e-02. error 5.24%. misses: 382\neval: split test . loss 3.716440e-02. error 5.38%. misses: 107\n4\neval: split train. loss 2.970142e-02. error 4.25%. misses: 309\neval: split test . loss 3.458382e-02. error 4.98%. misses: 99\n5\neval: split train. loss 2.634094e-02. error 3.73%. misses: 271\neval: split test . loss 3.260548e-02. error 4.68%. misses: 94\n6\neval: split train. loss 2.170131e-02. error 3.06%. misses: 223\neval: split test . loss 3.025911e-02. error 4.73%. misses: 94\n7\neval: split train. loss 2.011274e-02. error 2.77%. misses: 201\neval: split test . loss 2.935830e-02. error 4.63%. misses: 92\n8\neval: split train. loss 1.580562e-02. error 2.29%. misses: 166\neval: split test . loss 2.800299e-02. error 4.29%. misses: 86\n9\neval: split train. loss 1.413188e-02. error 2.00%. misses: 145\neval: split test . loss 2.819159e-02. error 4.19%. misses: 84\n10\neval: split train. loss 1.342277e-02. error 1.96%. misses: 142\neval: split test . loss 2.683888e-02. error 4.04%. misses: 81\n11\neval: split train. loss 1.149956e-02. error 1.65%. misses: 119\neval: split test . loss 2.711860e-02. error 4.09%. misses: 82\n12\neval: split train. loss 1.084666e-02. error 1.43%. misses: 104\neval: split test . loss 2.699166e-02. error 4.09%. misses: 82\n13\neval: split train. loss 9.127030e-03. error 1.22%. misses: 88\neval: split test . loss 2.666794e-02. error 4.09%. misses: 82\n14\neval: split train. loss 8.739936e-03. error 1.18%. misses: 86\neval: split test . loss 2.687107e-02. error 4.19%. misses: 84\n15\neval: split train. loss 8.452981e-03. error 1.11%. misses: 80\neval: split test . loss 2.743654e-02. error 4.14%. misses: 82\n16\neval: split train. loss 8.051108e-03. error 1.04%. misses: 76\neval: split test . loss 2.735388e-02. error 3.89%. misses: 77\n17\neval: split train. loss 6.976162e-03. error 0.97%. misses: 71\neval: split test . loss 2.632772e-02. error 3.64%. misses: 72\n18\neval: split train. loss 6.291210e-03. error 0.88%. misses: 63\neval: split test . loss 2.604484e-02. error 3.64%. misses: 72\n19\neval: split train. loss 5.686182e-03. error 0.82%. misses: 59\neval: split test . loss 2.559838e-02. error 3.59%. misses: 72\n20\neval: split train. loss 5.452937e-03. error 0.80%. misses: 57\neval: split test . loss 2.572014e-02. error 3.79%. misses: 76\n21\neval: split train. loss 5.125676e-03. error 0.77%. misses: 55\neval: split test . loss 2.578206e-02. error 3.89%. misses: 77\n22\neval: split train. loss 4.914404e-03. error 0.77%. misses: 55\neval: split test . loss 2.615508e-02. error 3.84%. misses: 77\n23\neval: split train. loss 4.625692e-03. error 0.71%. misses: 52\neval: split test . loss 2.570016e-02. error 3.79%. misses: 76\n",
+ "stderr": "",
+ "stdout_sha256": "948bfdb9c5ec11a8",
+ "run_id": "run-7213a967d1",
+ "diagnosis": "completed",
+ "diagnosis_reason": "exit code 0",
+ "lab_file_hashes": {
+  "seeded.py": "7eb97d6421fb7a27",
+  "data/MNIST/raw/train-images-idx3-ubyte": "ba891046e6505d7a",
+  "data/MNIST/raw/train-labels-idx1-ubyte": "65a50cbbf4e906d7",
+  "data/MNIST/raw/t10k-images-idx3-ubyte": "0fa7898d509279e4",
+  "data/MNIST/raw/t10k-labels-idx1-ubyte": "ff7bcfd416de3373"
+ }
+}

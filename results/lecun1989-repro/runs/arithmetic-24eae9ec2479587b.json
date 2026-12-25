@@ -1,0 +1,24 @@
+{
+ "label": "arithmetic",
+ "command": "python arithmetic.py",
+ "python": "3.13.18",
+ "exit_code": 0,
+ "timed_out": false,
+ "timeout_s": 600,
+ "seconds": 0.03,
+ "isolation": "no network, own pid namespace, user nobody, no new privileges",
+ "env": {},
+ "lab_files": [
+  "arithmetic.py"
+ ],
+ "new_files": {},
+ "stdout": "RIL {\"h1_units\": 768, \"h1_conn\": 19968, \"h1_par\": 1068, \"h2_units\": 192, \"h2_conn\": 38592, \"h2_par\": 2592, \"units_with_input\": 1256, \"connections\": 64660, \"parameters\": 9760, \"presentations\": 167693}\n",
+ "stderr": "",
+ "stdout_sha256": "8d3cfa3a4c9241d4",
+ "run_id": "run-b8fbc6bad4",
+ "diagnosis": "completed",
+ "diagnosis_reason": "exit code 0",
+ "lab_file_hashes": {
+  "arithmetic.py": "2c854acbe6a0684e"
+ }
+}

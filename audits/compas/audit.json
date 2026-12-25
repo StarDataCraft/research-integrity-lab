@@ -1,0 +1,418 @@
+{
+ "project": "compas-analysis",
+ "repo": "propublica/compas-analysis",
+ "commit": "bafff5da3f2e45eca6c2d5055faad269defd135a",
+ "license": "none stated (linked, not redistributed)",
+ "role": "real project with a published, independently documented data error",
+ "privacy": "The data name real defendants. Lab code never reads name, birth-date or case-number columns and prints aggregates only.",
+ "claims_added_by_auditor": [
+  {
+   "file": "Compas Analysis.ipynb",
+   "line": 71,
+   "text": "Among 7,214 scored defendants the two-year recidivism rate is 45%.",
+   "numbers": [
+    "45%"
+   ],
+   "section": "printed table, cell 71"
+  },
+  {
+   "file": "Compas Analysis.ipynb",
+   "line": 71,
+   "text": "The positive predictive value of a Medium or High score is 0.61.",
+   "numbers": [
+    "0.61"
+   ],
+   "section": "printed table, cell 71"
+  }
+ ],
+ "runs": {
+  "notebook_as_documented": {
+   "cmd": [
+    "Rscript",
+    "-e",
+    "library(dplyr)"
+   ],
+   "timeout": 30,
+   "purpose": "the notebook's R cells",
+   "fix": "List R and its packages (dplyr, ggplot2, survival, ggfortify) with versions."
+  },
+  "author_cells": {
+   "cmd": [
+    "python",
+    "author_cells.py"
+   ],
+   "files": {
+    "author_cells.py": "author_cells.py"
+   },
+   "purpose": "the notebook's own Python cells, unmodified"
+  },
+  "recompute": {
+   "cmd": [
+    "python",
+    "recompute.py"
+   ],
+   "files": {
+    "recompute.py": "recompute.py"
+   },
+   "purpose": "independent re-implementation of the R and Python analyses"
+  }
+ },
+ "checks": [
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 22,
+    "match": "."
+   },
+   "kind": "attempt",
+   "run": "notebook_as_documented"
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 22,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "45",
+   "measure": "recompute.rr_black",
+   "what": "Logistic model refitted; risk ratio from the notebook's own formula.",
+   "transform": "percent_more"
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 24,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "19.4",
+   "measure": "recompute.rr_female",
+   "what": "Logistic model refitted; risk ratio from the notebook's own formula.",
+   "transform": "percent_more"
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 26,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "2.5",
+   "measure": "recompute.rr_young",
+   "what": "Logistic model refitted; risk ratio from the notebook's own formula."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 38,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "77.3",
+   "measure": "recompute.rrv_black",
+   "what": "Violent-score model refitted; the ratio itself reproduces.",
+   "transform": "percent_more"
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 38,
+    "match": "."
+   },
+   "kind": "threat",
+   "measure": "recompute.vobs_Medium_black",
+   "against": "recompute.vobs_Medium_white",
+   "min_gap": 1.0,
+   "what": "The 77.3% compares how often people receive a Medium or High score, not predicted with observed violence. Within the Medium band the observed rate is higher for black defendants, the opposite of over-prediction in the calibration sense."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 40,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "7.4",
+   "measure": "recompute.rrv_young",
+   "what": "Violent-score model refitted."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 42,
+    "match": "32 rows"
+   },
+   "kind": "value",
+   "claimed": "32",
+   "measure": "recompute.cox_rows_removed",
+   "what": "Rows whose interval does not end after it starts, counted directly."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 42,
+    "match": "13,334"
+   },
+   "kind": "value",
+   "claimed": "13,334",
+   "measure": "recompute.cox_rows",
+   "what": "Rows left after that filter; the notebook's own model output also says 13,344."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 47,
+    "match": "3.5 times"
+   },
+   "kind": "value",
+   "claimed": "3.5",
+   "measure": "recompute.hr_high",
+   "what": "Hazard ratio, High against Low."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 47,
+    "match": "3.5 times"
+   },
+   "kind": "value",
+   "claimed": "63.6",
+   "measure": "recompute.c_index",
+   "what": "Concordance computed from its definition."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 49,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "66",
+   "measure": "recompute.c_index_decile",
+   "what": "Concordance of the decile score."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 51,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "3.61",
+   "measure": "recompute.int_high_white",
+   "what": "Hazard ratio from the race-by-score interaction model."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 51,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "2.99",
+   "measure": "recompute.int_high_black",
+   "what": "Hazard ratio from the race-by-score interaction model."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 62,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "65.1",
+   "measure": "recompute.c_index_violent",
+   "what": "Concordance of the violent score."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 71,
+    "match": "recidivism rate"
+   },
+   "kind": "value",
+   "claimed": "45",
+   "measure": "recompute.prevalence_all",
+   "what": "Rate recounted from the released table."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 71,
+    "match": "recidivism rate"
+   },
+   "kind": "threat",
+   "measure": "recompute.cut_prevalence_all",
+   "against": "recompute.prevalence_all",
+   "min_gap": 1.0,
+   "what": "All 998 people screened after 1 April 2014 are recidivists: non-recidivists had to be followed for two years, recidivists did not. Applying the same cutoff to both lowers the rate from 45.1% to 36.2%."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 71,
+    "match": "positive predictive"
+   },
+   "kind": "value",
+   "claimed": "0.61",
+   "measure": "author_cells:PPV: ([\\d.]+)\\n(?=[\\s\\S]*?\\[cell 72\\])",
+   "what": "The authors' code prints the same value.",
+   "mode": "author code"
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 71,
+    "match": "positive predictive"
+   },
+   "kind": "threat",
+   "measure": "recompute.cut_ppv_all",
+   "against": "recompute.ppv_all",
+   "min_gap": 1.0,
+   "what": "With the same two-year cutoff for everyone, the predictive value falls from 61% to 52%."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 74,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "32.35",
+   "measure": "recompute.fpr_all",
+   "what": "Rate recounted from the released table."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 74,
+    "match": "."
+   },
+   "kind": "threat",
+   "measure": "recompute.cut_fpr_all",
+   "against": "recompute.fpr_all",
+   "min_gap": 0.5,
+   "what": "Dropping the 998 people screened after 1 April 2014 changes this figure."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 76,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "44.85",
+   "measure": "recompute.fpr_black",
+   "what": "Rate recounted from the released table."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 76,
+    "match": "."
+   },
+   "kind": "threat",
+   "measure": "recompute.cut_fpr_black",
+   "against": "recompute.fpr_black",
+   "min_gap": 0.5,
+   "what": "Dropping the 998 people screened after 1 April 2014 changes this figure."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 78,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "23.45",
+   "measure": "recompute.fpr_white",
+   "what": "Rate recounted from the released table."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 78,
+    "match": "."
+   },
+   "kind": "threat",
+   "measure": "recompute.cut_fpr_white",
+   "against": "recompute.fpr_white",
+   "min_gap": 0.5,
+   "what": "Dropping the 998 people screened after 1 April 2014 changes this figure."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 80,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "91",
+   "measure": "recompute.fpr_ratio",
+   "what": "Ratio of the two false positive rates.",
+   "transform": "percent_more"
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 80,
+    "match": "."
+   },
+   "kind": "threat",
+   "measure": "recompute.cut_fpr_ratio",
+   "against": "recompute.fpr_ratio",
+   "min_gap": 0.05,
+   "what": "Dropping the 998 people screened after 1 April 2014 changes this figure."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 81,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "70.4",
+   "measure": "recompute.fnr_ratio",
+   "what": "Ratio of the two false negative rates.",
+   "transform": "percent_more"
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 81,
+    "match": "."
+   },
+   "kind": "threat",
+   "measure": "recompute.cut_fnr_ratio",
+   "against": "recompute.fnr_ratio",
+   "min_gap": 0.1,
+   "what": "Dropping the 998 people screened after 1 April 2014 changes this figure."
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 91,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "2",
+   "measure": "author_cells:\\[cell 92\\]\\n([\\d.]+)",
+   "what": "Authors' code re-run: ratio of false positive rates for the violent score.",
+   "mode": "author code"
+  },
+  {
+   "claim": {
+    "file": "Compas Analysis.ipynb",
+    "line": 93,
+    "match": "."
+   },
+   "kind": "value",
+   "claimed": "63",
+   "measure": "author_cells:\\[cell 94\\]\\n([\\d.]+)",
+   "what": "Authors' code re-run: ratio of false negative rates for the violent score.",
+   "transform": "percent_more",
+   "mode": "author code"
+  }
+ ]
+}
