@@ -60,12 +60,12 @@ flowchart LR
   runbb2fe6b08f -->|reproduces| cla7b34aaf82b
   cla57f4d6181b["The four released data files have the MD5 checksums listed in the READ<br/><b>Reproduced</b>"]:::independently_verified
   runbf01e11294 -->|reproduces| cla57f4d6181b
-  runfd4d505abd(["benchmark_today"])
-  runfaf45c6945(["benchmark_2017"])
-  runbf01e11294(["facts"])
-  rune372d442bc(["convnet_as_linked"])
   run5e976f042f(["count_2017"])
+  runbf01e11294(["facts"])
   runbb2fe6b08f(["mnist_classic"])
+  runfaf45c6945(["benchmark_2017"])
+  rune372d442bc(["convnet_as_linked"])
+  runfd4d505abd(["benchmark_today"])
   runb3fe64bf88(["mlp"])
   classDef independently_verified stroke:#1f7a4d,stroke-width:2px
   classDef contradicted stroke:#b3261e,stroke-width:3px

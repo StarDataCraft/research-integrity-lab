@@ -5,6 +5,7 @@ silent. Reviewers read each other's raw evidence, so agreement between two of th
 not independent confirmation, and the report never counts votes."""
 from __future__ import annotations
 
+import ast
 import re
 
 from .model import Direction as D, Finding, Kind, Status, Strength as S
@@ -40,6 +41,7 @@ def statistical(a):
 def software(a):
     for f, info in a.ing.scripts.items():
         src = info.get("source", "")
+        clock = {n.lineno for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call) and ast.unparse(n.func) == "time.clock"}   # calls, not mentions
         for i, l in enumerate(src.splitlines(), 1):
             if re.search(r"for \w+ in \{['\"]", l) and re.search(r"seed\(", src):
                 yield Finding("set_iteration_order", "A loop runs over a set of strings after the random seed is fixed. Python randomises that order per process, so the "
@@ -47,7 +49,7 @@ def software(a):
             if m := re.search(r"int\(\s*[\w.]*err\w*(?:\.item\(\))?\s*\*", l):
                 yield Finding("float_truncation", "A count is rebuilt with int(rate * n). int() truncates, so rounding error can lose one.",
                               "suspected", "mechanical", "low", _src(a, f, i), action="Count directly, or use round().")
-            if re.search(r"\btime\.clock\(", l):
+            if i in clock:
                 yield Finding("removed_api", "time.clock() was removed in Python 3.8.", "confirmed", "mechanical", "high", _src(a, f, i), action="Use time.perf_counter() or pin Python below 3.8.")
             if re.search(r"^\s*except(?: Exception(?: as \w+)?)?:\s*$", l):
                 yield Finding("swallowed_exception", "A broad except hides why a run produced nothing.", "suspected", "heuristic", "medium", _src(a, f, i),

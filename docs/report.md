@@ -61,6 +61,7 @@ The repository holds a notebook, partly in R, and the data. We ran its Python ce
 
 * Our first hazard ratio was 3.482 against the notebook's 3.489. A second implementation gave 3.48927, matching the notebook. The gap came from the `statsmodels` routine we had used. We had been one step from filing a false discrepancy.
 * The number comparison first called 70.4 against 70.53 a contradiction. It now treats a difference in the last printed digit as partial agreement.
+* Run on its own source, the lab called a mention of `time.clock()` inside a string a confirmed problem. It now looks for real calls.
 * A unit test showed that 33 was accepted for a claimed 32. Fixed; no published verdict had depended on it.
 
 ## Limits

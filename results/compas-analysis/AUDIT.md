@@ -91,8 +91,8 @@ flowchart LR
   cla26a2cf57ed["Most surprisingly, people under 25 are 2.5 times as likely to get …<br/><b>Reproduced</b>"]:::independently_verified
   run5c4efa5b1b -->|reproduces| cla26a2cf57ed
   run7078409946(["author_cells"])
-  run5c4efa5b1b(["recompute"])
   runc6c4231e19(["notebook_as_documented"])
+  run5c4efa5b1b(["recompute"])
   classDef independently_verified stroke:#1f7a4d,stroke-width:2px
   classDef contradicted stroke:#b3261e,stroke-width:3px
   classDef partially_verified stroke:#a15c00,stroke-width:2px
@@ -127,9 +127,9 @@ Agreement between reviewers is not extra evidence: they read the same material.
 
 | Run | Command | Python | Exit | Seconds | Outcome |
 |---|---|---|---|---|---|
-| notebook_as_documented | `Rscript -e library(dplyr)` | 3.13.18 | 127 | 0.02 | missing dependency |
-| author_cells | `python author_cells.py` | 3.13.18 | 0 | 0.83 | completed |
-| recompute | `python recompute.py` | 3.13.18 | 0 | 108.91 | completed |
+| notebook_as_documented | `Rscript -e library(dplyr)` | 3.13.18 | 127 | 0.01 | missing dependency |
+| author_cells | `python author_cells.py` | 3.13.18 | 0 | 0.44 | completed |
+| recompute | `python recompute.py` | 3.13.18 | 0 | 39.86 | completed |
 
 Isolation: no network, own pid namespace, user nobody, no new privileges.
 

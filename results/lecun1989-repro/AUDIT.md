@@ -52,8 +52,8 @@ flowchart LR
   runb8fbc6bad4 -->|reproduces| cla98ec86076f
   cla2f2ea0967c["trained for 23 passes over data, measuring train+test error after each<br/><b>Reproduced</b>"]:::independently_verified
   runb8fbc6bad4 -->|reproduces| cla2f2ea0967c
-  runb8fbc6bad4(["arithmetic"])
   run8be1734329(["author_seed_test_train"])
+  runb8fbc6bad4(["arithmetic"])
   run8635fcbc4a(["prepro_as_documented"])
   classDef independently_verified stroke:#1f7a4d,stroke-width:2px
   classDef contradicted stroke:#b3261e,stroke-width:3px
